@@ -429,3 +429,31 @@
 #dashboardView .sidebar-nav .nav-btn{border-radius:12px!important;min-height:42px!important;color:#f8f7ff!important;-webkit-text-fill-color:#f8f7ff!important}
 #dashboardView .sidebar-nav .nav-btn.active{background:linear-gradient(135deg,#a981f7,#7141e5)!important;border:1px solid #d2baff!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 #dashboardView .sidebar-nav .nav-btn:focus-visible{outline:2px solid #d2baff!important;outline-offset:2px}
+
+/* Luxury sapphire glass refinement — preserves viewport-fit layout and data. */
+#dashboardView #page-dashboard.bw-approved-dashboard{background:radial-gradient(ellipse at 55% -18%,#484078 0,transparent 43%),radial-gradient(ellipse at 95% 100%,#392c59 0,transparent 32%),linear-gradient(135deg,#11152f,#1c2245 65%,#151932)!important;color:#f5f6fc!important}
+#dashboardView #page-dashboard.bw-approved-dashboard:before{opacity:.45!important;box-shadow:0 10px 35px #9875df66,inset 0 -12px 30px #9875df33!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card,#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary{background:linear-gradient(145deg,#41496e99,#202645ed 50%,#303657d9)!important;border:1px solid #a9b4dc55!important;border-radius:18px!important;box-shadow:inset 0 1px 0 #ffffff24,inset 0 -1px 0 #a4a8db15,0 8px 24px #080b2455!important;backdrop-filter:blur(24px)!important;transition:border-color .2s,box-shadow .2s}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card:hover{border-color:#b6b6e58c!important;box-shadow:inset 0 1px 0 #ffffff30,0 8px 24px #080b2466!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary.balance{background:radial-gradient(ellipse at 0 0,#588bdcaa,transparent 60%),linear-gradient(125deg,#263e83,#5843a7 72%,#8860b7)!important;border-color:#b4baffaa!important;box-shadow:inset 0 1px 10px #c5d7ff44,0 6px 24px #7562c944!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary.balance:after{opacity:.5!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting h1,#dashboardView #page-dashboard.bw-approved-dashboard .bw-card h3{letter-spacing:-.035em!important;color:#f5f6fc!important;-webkit-text-fill-color:#f5f6fc!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting h1 #welcomeName{color:#d7c4ff!important;-webkit-text-fill-color:#d7c4ff!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary strong{font-variant-numeric:tabular-nums;letter-spacing:-.035em!important;color:#f5f6fc!important;-webkit-text-fill-color:#f5f6fc!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card header button{color:#d8c8ff!important;-webkit-text-fill-color:#d8c8ff!important}
+#dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-premium-icon,.bw-summary-icon,.bw-dynamic-icon){background:linear-gradient(145deg,#a4a7d844,#686eaa33)!important;border:1px solid #b9bce12b!important;box-shadow:inset 0 1px 0 #ffffff20!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary.expense .bw-summary-icon{background:#d77b9d40!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-primary{background:linear-gradient(110deg,#527bd8,#8564e8 65%,#b78ae7)!important;border:1px solid #c2b2f2aa!important;box-shadow:inset 0 1px 0 #ffffff40,0 4px 12px #6d57b733!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-range button.active{background:linear-gradient(135deg,#9b83e8,#6b55bc)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-budget-track,#dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-goal-track{background:#777fa344!important;border-color:#a9b4dc30!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-bill-row{border-color:#a9b4dc40!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p>span>b,.list-item>div>strong,.income-title,.expense-title){color:#f5f6fc!important;-webkit-text-fill-color:#f5f6fc!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList small{color:#c8cce4!important;-webkit-text-fill-color:#c8cce4!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p>strong.plus,.list-item>.amount.positive){color:#83e8bd!important;-webkit-text-fill-color:#83e8bd!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p>strong:not(.plus),.list-item>.amount:not(.positive)){color:#ff91aa!important;-webkit-text-fill-color:#ff91aa!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-input input:focus-visible,#dashboardView #page-dashboard.bw-approved-dashboard .bw-afford select:focus-visible,#dashboardView #page-dashboard.bw-approved-dashboard button:focus-visible{outline:2px solid #b9a7f4!important;outline-offset:2px}
+#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-sidebar{background:radial-gradient(ellipse at 0 65%,#37386e,transparent 40%),linear-gradient(160deg,#1c2245,#11152f)!important;border-right:1px solid #a9b4dc33!important}
+#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-sidebar:after{opacity:.45!important}
+#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-sidebar .sidebar-nav .nav-btn.active{background:linear-gradient(135deg,#7864bc,#57449d)!important;border:1px solid #b6a7ed88!important;box-shadow:inset 0 1px 0 #ffffff30,0 4px 14px #7562c933!important}
+#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-sidebar .sidebar-nav .nav-btn:not(.active):hover{background:#ffffff0e!important}
+@media(prefers-reduced-motion:reduce){#dashboardView #page-dashboard.bw-approved-dashboard .bw-card,#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary{transition:none!important}}
