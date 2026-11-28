@@ -103,3 +103,11 @@
     height: 28px !important;
   }
 }
+
+/* Dark dashboard: override both CSS color and WebKit text fill. */
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p > span > b,.list-item > div > strong,.income-title,.expense-title){color:#f8f7ff!important;-webkit-text-fill-color:#f8f7ff!important;font-weight:700!important;font-size:14px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList > :is(p,.list-item) small{color:#d2ccef!important;-webkit-text-fill-color:#d2ccef!important;font-size:12px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p > strong:last-child,.list-item > .amount){color:#ff789b!important;-webkit-text-fill-color:#ff789b!important;font-size:14px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p > strong.plus,.list-item > .amount.positive){color:#69f4b1!important;-webkit-text-fill-color:#69f4b1!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList > :is(p,.list-item){border-color:#ffffff20!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList .bw-tx-premium-icon{background:#8888c33d!important;color:#f8f7ff!important;-webkit-text-fill-color:#f8f7ff!important;border-radius:50%!important}
