@@ -387,3 +387,45 @@
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p > strong.plus,.list-item > .amount.positive){color:#69f4b1!important;-webkit-text-fill-color:#69f4b1!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList > :is(p,.list-item){border-color:#ffffff20!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList .bw-tx-premium-icon{background:#8888c33d!important;color:#f8f7ff!important;-webkit-text-fill-color:#f8f7ff!important;border-radius:50%!important}
+
+/* Desktop viewport-fit dashboard; other pages retain their own scrolling. */
+@media(min-width:1100px) and (min-height:700px){
+#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-shell,#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-main,#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-content{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+#dashboardView:has(#page-dashboard.bw-approved-dashboard:not(.hidden)) .premium-sidebar{height:100dvh!important;min-height:0!important;overflow-y:auto!important}
+#dashboardView #page-dashboard.bw-approved-dashboard:not(.hidden){height:100dvh!important;min-height:0!important;padding:12px!important;overflow:hidden!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid{height:100%!important;min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(240px,27%)!important;gap:10px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-center{height:100%!important;min-height:0!important;grid-template-rows:52px 92px minmax(0,1fr) minmax(0,1.15fr)!important;gap:10px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting{min-height:0!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting h1{font-size:clamp(23px,2vw,34px)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row{grid-template-columns:1.45fr repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary{height:100%!important;min-height:0!important;padding:8px!important;gap:6px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-icon{width:28px!important;height:28px!important;flex-basis:28px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary strong{font-size:clamp(14px,1.2vw,22px)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary.balance strong{font-size:clamp(17px,1.5vw,27px)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary small{font-size:11px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary em{white-space:normal!important;font-size:10px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-chart-grid,#dashboardView #page-dashboard.bw-approved-dashboard .bw-bottom-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;min-height:0!important;gap:10px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-chart-grid>.bw-card,#dashboardView #page-dashboard.bw-approved-dashboard .bw-bottom-grid>.bw-card{height:100%!important;min-height:0!important;padding:10px!important;overflow:auto!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bottom-grid>.bw-health{display:none!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-line-chart{height:calc(100% - 54px)!important;min-height:90px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-chart-stage{min-height:0!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card h3{font-size:clamp(13px,1.05vw,19px)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-premium-icon{width:28px!important;height:28px!important;flex-basis:28px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-range button{min-width:28px!important;font-size:11px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList{flex:1;min-height:0!important;overflow-y:auto!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList > :is(p,.list-item){min-height:36px!important;padding:4px 0!important;gap:6px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList .bw-tx-premium-icon{width:28px!important;height:28px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList small{font-size:11px!important;margin-top:1px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent #recentList :is(p>span>b,p>strong,.list-item>.amount){font-size:12px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-right-rail{height:100%!important;min-height:0!important;padding-top:0!important;gap:10px!important;display:grid!important;grid-template-rows:minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.75fr) minmax(0,.65fr)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-right-rail>.bw-card{height:100%!important;min-height:0!important;padding:10px!important;overflow:auto!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-afford form{margin-top:6px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-afford label{margin-bottom:5px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-input,#dashboardView #page-dashboard.bw-approved-dashboard .bw-afford select,#dashboardView #page-dashboard.bw-approved-dashboard .bw-primary{min-height:32px!important;height:32px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-budget-row{padding-block:8px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-aurora-insight p{font-size:12px!important;margin-top:6px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-donut{max-width:125px!important}
+}
+#dashboardView .sidebar-nav .nav-btn{border-radius:12px!important;min-height:42px!important;color:#f8f7ff!important;-webkit-text-fill-color:#f8f7ff!important}
+#dashboardView .sidebar-nav .nav-btn.active{background:linear-gradient(135deg,#a981f7,#7141e5)!important;border:1px solid #d2baff!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#dashboardView .sidebar-nav .nav-btn:focus-visible{outline:2px solid #d2baff!important;outline-offset:2px}
