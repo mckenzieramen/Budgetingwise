@@ -2,15 +2,15 @@
 #dashboardView{--bw-ui-accent:var(--bw-brand-chart,#8e70ea);--bw-ui-accent2:var(--bw-brand-chart-alt,#c4a2f8)}
 #dashboardView .page{animation:bwPageReveal .24s ease both}
 @keyframes bwPageReveal{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-#dashboardView .page:not(.bw-v2-dashboard) .section-heading{margin-bottom:24px}
-#dashboardView .page:not(.bw-v2-dashboard) .section-heading h2{font-weight:800;letter-spacing:-.055em;line-height:1.16}
-#dashboardView .page:not(.bw-v2-dashboard) .section-heading .eyebrow{letter-spacing:.17em;font-size:10px;font-weight:800;color:var(--bw-ui-accent2)!important}
-#dashboardView .page:not(.bw-v2-dashboard) .premium-panel{border:1px solid rgba(255,255,255,.13)!important;border-radius:20px!important;box-shadow:0 16px 45px rgba(18,17,35,.13)!important}
-#dashboardView .page:not(.bw-v2-dashboard) .premium-panel-head h3{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.025em}
-#dashboardView .page:not(.bw-v2-dashboard) .premium-panel-head h3:before{content:"";width:4px;height:21px;border-radius:10px;background:var(--bw-ui-accent);flex:none}
-#dashboardView .page:not(.bw-v2-dashboard) .insight-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);color:#f8f6ff;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:9px 13px;font-weight:700}
-#dashboardView .page:not(.bw-v2-dashboard) .bw-semantic-icon{stroke-width:1.85}
-#dashboardView .page:not(.bw-v2-dashboard) .section-heading h2>.bw-semantic-icon{width:26px;height:26px;color:var(--bw-ui-accent)}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading{margin-bottom:24px}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading h2{font-weight:800;letter-spacing:-.055em;line-height:1.16}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading .eyebrow{letter-spacing:.17em;font-size:10px;font-weight:800;color:var(--bw-ui-accent2)!important}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .premium-panel{border:1px solid rgba(255,255,255,.13)!important;border-radius:20px!important;box-shadow:0 16px 45px rgba(18,17,35,.13)!important}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .premium-panel-head h3{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.025em}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .premium-panel-head h3:before{content:"";width:4px;height:21px;border-radius:10px;background:var(--bw-ui-accent);flex:none}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);color:#f8f6ff;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:9px 13px;font-weight:700}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .bw-semantic-icon{stroke-width:1.85}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading h2>.bw-semantic-icon{width:26px;height:26px;color:var(--bw-ui-accent)}
 #dashboardView .nav-btn .bw-semantic-icon{transition:transform .2s ease}
 #dashboardView .nav-btn:hover .bw-semantic-icon{transform:translateY(-1px)}
 /* Insight page — hero, score, forecast and spending breakdown. */
@@ -38,9 +38,9 @@
 #dashboardView #page-insights .bw-insight-row p{margin:4px 0;line-height:1.7;font-size:14px;color:#eeeaf5!important}
 #dashboardView #page-insights .bw-disclaimer{margin-top:18px;font-size:11px;line-height:1.6;color:#bbb5c9!important}
 /* Consistent controls and premium focus feedback across pages. */
-#dashboardView .page:not(.bw-v2-dashboard) button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
-#dashboardView .page:not(.bw-v2-dashboard) button:hover{transform:translateY(-1px)}
-#dashboardView .page:not(.bw-v2-dashboard) button:focus-visible{outline:2px solid var(--bw-ui-accent);outline-offset:3px}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) button:hover{transform:translateY(-1px)}
+#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) button:focus-visible{outline:2px solid var(--bw-ui-accent);outline-offset:3px}
 #dashboardView .bw-default-theme-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:17px 19px;margin:20px 0;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:linear-gradient(115deg,rgba(var(--bw-brand-rgb,120,80,230),.2),rgba(255,255,255,.05))}
 #dashboardView .bw-default-theme-row>div{display:grid;gap:4px}
 #dashboardView .bw-default-theme-row strong{font-size:14px;color:#fff}
@@ -50,4 +50,4 @@
 #dashboardView .theme-choice[aria-pressed=true]{outline:1px solid var(--bw-ui-accent);outline-offset:2px}
 #dashboardView .gradient-style.active,#dashboardView .mode-option.active{box-shadow:inset 0 0 0 1px var(--bw-ui-accent)!important}
 @media(max-width:650px){#dashboardView #page-insights .bw-intelligence-banner{padding:22px!important;align-items:flex-start;gap:14px}#dashboardView #page-insights .bw-intelligence-banner img{width:48px;height:48px}#dashboardView #page-insights .bw-intelligence-grid{grid-template-columns:1fr!important}#dashboardView #page-insights .bw-intelligence-card{min-height:205px}}
-@media(prefers-reduced-motion:reduce){#dashboardView .page{animation:none!important}#dashboardView .page:not(.bw-v2-dashboard) button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#dashboardView .page{animation:none!important}#dashboardView .page:not(.bw-v2-dashboard):not(#page-transactions) button{transition:none!important}}
