@@ -12,7 +12,7 @@ function show(page,{historyMode='push'}={}){
  const target=document.getElementById('page-'+page);
  if(!target)return false;
  if(current===page&&!target.classList.contains('hidden')&&root.querySelectorAll('.page:not(.hidden)').length===1)return true;
- root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.setAttribute('aria-hidden',String(!active))});
+ root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.style.setProperty('display',active?(node.id==='page-transactions'?'flex':''):'none',active&&node.id!=='page-transactions'?'':'important');if(active&&node.id!=='page-transactions')node.style.removeProperty('display');node.setAttribute('aria-hidden',String(!active))});
  root.querySelectorAll('.sidebar-nav [data-page]').forEach(node=>{const active=node.dataset.page===page;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));if(active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current')});
  current=page;
  try{sessionStorage.setItem('budgetingwise-last-page',page)}catch(e){}
