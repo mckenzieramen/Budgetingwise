@@ -1,6 +1,6 @@
 /* Budgetingwise navigation: single reliable route controller for authenticated and guest views. */
 (()=>{'use strict';
-const valid=new Set(['dashboard','transactions','analytics','savings','plan','insights','settings']);
+const valid=new Set(['dashboard']);
 const labels={dashboard:'Dashboard',transactions:'Transactions',analytics:'Analytics',savings:'Goals',plan:'Financial Plan',insights:'AI Insights',settings:'Settings'};
 const root=document.getElementById('dashboardView');
 if(!root||window.bwNavigate)return;
@@ -8,7 +8,7 @@ const pageFromHash=()=>{const m=location.hash.match(/^#\/([a-z]+)$/);return m&&v
 const visible=()=>!root.classList.contains('hidden');
 let current=null;
 function show(page,{historyMode='push'}={}){
- if(!valid.has(page)||!visible())return false;
+ if(!visible())return false;if(!valid.has(page))page='dashboard';
  const target=document.getElementById('page-'+page);
  if(!target)return false;
  if(current===page&&!target.classList.contains('hidden')&&root.querySelectorAll('.page:not(.hidden)').length===1)return true;
