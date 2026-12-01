@@ -214,10 +214,10 @@
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=overdue]{color:#ff819c}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=paid]{color:#4de5b2}
 
-#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important;width:100%!important;height:100%!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:auto minmax(112px, .65fr) minmax(210px,1.25fr) minmax(180px,1fr)!important;gap:16px!important;width:100%!important;height:100%!important}
 #dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dashboard-center,.bw-chart-grid,.bw-bottom-grid,.bw-right-rail){display:contents!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting{grid-column:1/-1;grid-row:1}
-#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;height:auto!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;height:auto!important;width:100%!important;max-width:none!important;min-width:0!important;grid-column:1 / -1!important;grid-row:2!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-balance-card{grid-column:1/8;grid-row:3}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-spending{grid-column:8/-1;grid-row:3}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-recent{grid-column:1/5;grid-row:4}
@@ -248,3 +248,12 @@
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=paid]{background:#125743}
 @media(max-width:1099px){#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid{display:flex!important;flex-direction:column!important;height:auto!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-card{min-height:250px!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-layout{min-height:220px!important}}
 @media(max-width:600px){#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-layout{grid-template-columns:1fr!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals{grid-template-columns:repeat(3,minmax(0,1fr))!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-card header{flex-wrap:wrap!important}}
+
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid > .bw-dashboard-center{display:contents!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid .bw-summary-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-width:none!important;min-width:0!important;align-self:stretch!important;justify-self:stretch!important;position:static!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row > .bw-summary{width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;height:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary strong{overflow-wrap:normal!important;white-space:nowrap!important;font-size:clamp(16px,1.8vw,30px)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting{grid-column:1/-1!important;grid-row:1!important;width:100%!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-layout{height:100%!important;overflow:hidden!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-spending .bw-spend-ring{max-height:100%!important;min-height:0!important}
+@media(max-width:1099px){#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid .bw-summary-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row > .bw-summary{min-height:120px!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-card{min-height:260px!important}}
