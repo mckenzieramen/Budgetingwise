@@ -10,6 +10,7 @@ function enhance() {
     const category = row.dataset.category ?? row.querySelector('small')?.textContent.split(' • ')[0];
     const glyph = document.createElement('i');
     glyph.className = 'bw-tx-premium-icon';
+    glyph.dataset.kind = kind(row);
     glyph.setAttribute('aria-hidden', 'true');
     glyph.innerHTML = category && window.bwCategoryIcon ? window.bwCategoryIcon(category,row.dataset.categoryIcon) : svg(kind(row));
     row.prepend(glyph);
