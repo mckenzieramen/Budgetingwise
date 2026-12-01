@@ -27,6 +27,6 @@ function render(){if(!window.bwSetChartMarkup)return;syncProfile();renderBudgetP
 window.addEventListener('budgetingwise:financial-data-rendered',e=>{lastFinancial=e.detail;requestAnimationFrame(render)});
 window.addEventListener('budgetingwise:planning-calculated',e=>{lastPlanning=e.detail;requestAnimationFrame(render)});
 window.addEventListener('budgetingwise:planning-profile-changed',()=>requestAnimationFrame(render));
-document.getElementById('dashboardView')?.addEventListener('budgetingwise:page-change',e=>{if(e.detail?.page==='dashboard')requestAnimationFrame(render)});
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(render),{once:true});else requestAnimationFrame(render);
 })();
