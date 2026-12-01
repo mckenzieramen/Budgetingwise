@@ -213,3 +213,38 @@
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=today]{color:#ffb16a}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=overdue]{color:#ff819c}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=paid]{color:#4de5b2}
+
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important;width:100%!important;height:100%!important}
+#dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dashboard-center,.bw-chart-grid,.bw-bottom-grid,.bw-right-rail){display:contents!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-greeting{grid-column:1/-1;grid-row:1}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;height:auto!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-balance-card{grid-column:1/8;grid-row:3}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-spending{grid-column:8/-1;grid-row:3}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-recent{grid-column:1/5;grid-row:4}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-goals{grid-column:5/9;grid-row:4}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bills{grid-column:9/-1;grid-row:4}
+#dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-budget,.bw-health,.bw-afford,.bw-aurora-insight){display:none!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:auto!important;padding:14px!important;overflow:hidden!important;background:radial-gradient(ellipse at top left,#38234e66,transparent 65%),linear-gradient(145deg,#1c1935,#101326)!important;border:1px solid #77628b!important;border-radius:18px!important;box-shadow:inset 0 1px 0 #e8c9ff25,0 5px 16px #0004!important}
+#dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-budget,.bw-health,.bw-afford,.bw-aurora-insight){display:none!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card header{flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-card h3{font-size:clamp(13px,1.2vw,20px)!important;white-space:normal!important;color:#fff!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-premium-icon{color:#ffdc83!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-premium-icon svg{stroke:currentColor!important;filter:drop-shadow(0 0 4px #ffbd66)}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary{min-height:126px!important;overflow:hidden!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary:after{content:"";position:absolute;z-index:-1;right:-12%;bottom:-60%;width:70%;height:95%;border-radius:50%;border-top:2px solid var(--kpi-edge);background:linear-gradient(150deg,transparent,var(--kpi-glow));transform:rotate(-30deg);box-shadow:0 -4px 20px var(--kpi-halo)}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary strong{font-size:clamp(20px,2vw,34px)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard #bwCanonicalBalancePlot{width:100%!important;flex:1 1 0!important;min-height:0!important;display:flex!important;align-items:stretch!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(90px,22%)!important;align-items:center!important;width:100%!important;gap:10px!important;min-height:0!important}
+#dashboardView #page-dashboard.bw-approved-dashboard #bwCanonicalBalancePlot .bw-overview-layout>svg{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals{display:grid!important;gap:6px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals>div{padding:8px!important;border:1px solid #ffffff15;border-radius:10px;background:color-mix(in srgb,var(--series) 9%,#111426);display:flex;flex-direction:column;gap:3px}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals small{color:#fff!important;font-size:11px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals small:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--series);margin-right:6px;box-shadow:0 0 8px var(--series)}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals strong{color:white!important;font-size:clamp(11px,1vw,16px)!important;white-space:nowrap}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-range{flex-wrap:wrap!important;justify-content:flex-end!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status{display:inline-block;padding:3px 7px;border-radius:20px;background:#244569}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=overdue],#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=today]{background:#67213d}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=tomorrow]{background:#62461d}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=paid]{background:#125743}
+@media(max-width:1099px){#dashboardView #page-dashboard.bw-approved-dashboard .bw-dashboard-grid{display:flex!important;flex-direction:column!important;height:auto!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-card{min-height:250px!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-summary-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-layout{min-height:220px!important}}
+@media(max-width:600px){#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-layout{grid-template-columns:1fr!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-overview-totals{grid-template-columns:repeat(3,minmax(0,1fr))!important}#dashboardView #page-dashboard.bw-approved-dashboard .bw-card header{flex-wrap:wrap!important}}
