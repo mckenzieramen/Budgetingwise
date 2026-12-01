@@ -202,3 +202,14 @@
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-budget-row.over .bw-dash-budget-track>i{background:linear-gradient(90deg,#c52b62,#ff82a4)!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-bill-row.urgent small{color:#ff9bb4!important}
 @media(max-width:1099px){#dashboardView #page-dashboard.bw-approved-dashboard :is(#recentList,#bwDashBudgetProgress,#bwDashUpcomingBills,#bwDashActiveGoals){max-height:320px!important}}
+
+/* Goal and budget glyphs and bill status */
+#dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dash-goal-row,.bw-dash-budget-row):has(>.bw-list-glyph){display:grid!important;grid-template-columns:34px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-list-glyph{display:grid!important;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,currentColor 15%,#151a30);border:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-list-glyph svg{width:20px!important;height:20px!important;display:block!important}
+#dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dash-goal-row,.bw-dash-budget-row):has(>.bw-list-glyph)>div{min-width:0!important;width:100%!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status{font-weight:650;color:#8ecbff}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=tomorrow]{color:#ffd166}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=today]{color:#ffb16a}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=overdue]{color:#ff819c}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-bill-status[data-state=paid]{color:#4de5b2}
