@@ -1,6 +1,6 @@
 /* Budgetingwise navigation: single reliable route controller for authenticated and guest views. */
 (()=>{'use strict';
-const valid=new Set(['dashboard']);
+const valid=new Set(['dashboard','transactions','analytics','savings','plan','insights','settings']);
 const labels={dashboard:'Dashboard',transactions:'Transactions',analytics:'Analytics',savings:'Goals',plan:'Financial Plan',insights:'AI Insights',settings:'Settings'};
 const root=document.getElementById('dashboardView');
 if(!root||window.bwNavigate)return;
