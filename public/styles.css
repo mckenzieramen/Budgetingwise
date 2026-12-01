@@ -200,7 +200,7 @@
 #dashboardView .page:not(.hidden){animation:bw-page-enter .23s cubic-bezier(.22,.8,.3,1) both;transform-origin:top center}
 @keyframes bw-page-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 #dashboardView .nav-btn,#dashboardView .tx-tab,#dashboardView .goal-tab,#dashboardView .appearance-tab,#dashboardView .theme-choice,#dashboardView .gradient-style,#dashboardView .preset-choice,#dashboardView .mode-option,#dashboardView .panel-link,#dashboardView .soft-button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-#dashboardView .nav-btn:active,#dashboardView .theme-choice:active,#dashboardView .soft-button:active{transform:scale(.985)}
+#dashboardView .theme-choice:active,#dashboardView .soft-button:active{transform:scale(.985)}
 #dashboardView button:focus-visible,#dashboardView select:focus-visible,#dashboardView input:focus-visible{outline:3px solid var(--theme-accent,#6937f5);outline-offset:3px}
 #dashboardView .premium-sidebar{overscroll-behavior:contain}
 #dashboardView .premium-main{min-width:0}
