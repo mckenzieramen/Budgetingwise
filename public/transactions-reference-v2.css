@@ -78,3 +78,18 @@
 #modal label[hidden]:has(#txCategory){display:none!important}
 #modal #bwTransactionCategoryPicker,#modal #bwCustomCategory{grid-column:1/-1}
 #modal #bwTransactionCategoryPicker::before{content:"Category";display:block;margin-bottom:8px;color:#23372d;font-size:12px;font-weight:700}
+
+/* Restore active page geometry independently of dashboard viewport rules. */
+#dashboardView:has(#page-transactions:not(.hidden)) .premium-shell{width:100%!important;max-width:none!important;background:#0c1021!important}
+#dashboardView:has(#page-transactions:not(.hidden)) :is(.premium-main,.premium-content){width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:100vh!important;overflow:visible!important;background:#0c1021!important;transform:none!important}
+#dashboardView #page-transactions:not(.hidden){display:block!important;position:relative!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:none!important;height:auto!important;min-height:100vh!important;overflow:visible!important;transform:none!important}
+#dashboardView #page-transactions:not(.hidden)>:is(.section-heading,.tx-summary,.tx-tabs,.transaction-toolbar,.tx-panel){visibility:visible!important;opacity:1!important;position:relative!important;transform:none!important;z-index:1!important}
+#dashboardView #page-transactions:not(.hidden) .section-heading{display:flex!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#dashboardView #page-transactions:not(.hidden) .section-heading :is(h2,p){color:#f5efff!important}
+#dashboardView #page-transactions:not(.hidden) .tx-panel{display:block!important;background:#15162d!important}
+#dashboardView #page-transactions:not(.hidden) .tx-stat{background:radial-gradient(ellipse at top left,var(--base),#15152b)!important;border-color:var(--tone)!important}
+#dashboardView #page-transactions:not(.hidden) .tx-stat :is(span,strong,small){color:#fff!important}
+#dashboardView #page-transactions:not(.hidden) .transaction-toolbar{background:transparent!important;border:0!important}
+#dashboardView:has(#page-transactions:not(.hidden)) .premium-sidebar{background:#121226!important;color:#eee9ff!important}
+#dashboardView:has(#page-transactions:not(.hidden)) .sidebar-nav .nav-btn{color:#eee9ff!important;background:transparent!important}
+#dashboardView:has(#page-transactions:not(.hidden)) .sidebar-nav .nav-btn.active{background:linear-gradient(135deg,#a16aff,#5312d7)!important;color:white!important}
