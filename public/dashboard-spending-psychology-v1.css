@@ -1,0 +1,15 @@
+/* Dashboard Recent Transactions — strict semantic color authority.
+   Income = green. Spending/expense = red. Supporting metadata stays neutral. */
+#page-dashboard .bw-recent .bw-transactions p{position:relative!important;padding:8px 9px 8px 12px!important;border-bottom:1px solid #edf1f5!important;border-radius:8px!important;border-left:3px solid #ef9aaa!important;transition:background .18s ease!important;background:#fff!important;margin-bottom:1px!important;box-shadow:none!important}
+#page-dashboard .bw-recent .bw-transactions p:hover{background:#fffafb!important}
+#page-dashboard .bw-recent .bw-transactions p span>b,
+#page-dashboard .bw-recent .bw-transactions p .expense-title{color:#d64b61!important;font-weight:700!important}
+#page-dashboard .bw-recent .bw-transactions p>strong{color:#c92f52!important;font-weight:800!important}
+#page-dashboard .bw-recent .bw-transactions p small{color:#7a87a3!important}
+/* Income rows are identified by their positive amount. */
+#page-dashboard .bw-recent .bw-transactions p:has(>strong.plus){border-left-color:#65cfa9!important;background:#fbfefc!important}
+#page-dashboard .bw-recent .bw-transactions p:has(>strong.plus):hover{background:#f6fcf9!important}
+#page-dashboard .bw-recent .bw-transactions p:has(>strong.plus) span>b,
+#page-dashboard .bw-recent .bw-transactions p .income-title{color:#128a65!important;font-weight:700!important}
+#page-dashboard .bw-recent .bw-transactions p>strong.plus{color:#07966c!important}
+@media(max-width:900px){#page-dashboard .bw-recent .bw-transactions p{padding:10px 8px 10px 11px!important}}
