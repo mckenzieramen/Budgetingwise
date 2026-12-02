@@ -13,9 +13,8 @@ const customKey = 'bw:custom-category';
 const validIcon = key => customIcons.some(([value]) => value === key);
 window.bwCategoryIcon = (name, chosen) => icon(validIcon(chosen) ? chosen : iconFor(name));
 window.bwReferenceCategoryIcon = (name, chosen) => {
- const map={fork:'food',car:'transport',bag:'shopping',receipt:'bills',game:'entertainment',heart:'health',book:'education',dots:'others',wallet:'wallet',spark:'insights',briefcase:'wallet',cash:'income',chart:'analytics',gift:'income',return:'income',shield:'savings',plane:'travel',home:'home',house:'home',device:'laptop'};
- const key=map[validIcon(chosen)?chosen:iconFor(name)]||'others';
- return window.BudgetingwiseIcons?.svg(key,'bw-reference-category-icon')||window.bwCategoryIcon(name,chosen);
+ const key=validIcon(chosen)?chosen:iconFor(name);
+ return '<span class="bw-unified-category" data-category-glyph="'+key+'">'+icon(key)+'</span>';
 };
 window.bwTransactionCategory = () => {
   const select = document.getElementById('txCategory');
@@ -87,7 +86,7 @@ function render(preferred, chosenIcon) {
     button.className = 'bw-category-card';
     button.dataset.bwCategory = value;
     badge.className = 'bw-category-icon';
-    badge.dataset.tone = String(index % 8);
+    badge.dataset.tone = String(index % 8); badge.dataset.categoryGlyph = glyph;
     badge.innerHTML = icon(glyph);
     label.textContent = name;
     button.append(badge, label);
