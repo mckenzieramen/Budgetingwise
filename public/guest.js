@@ -1,6 +1,6 @@
 // Guest mode is an isolated local trial account. It never authenticates or reads/writes Firebase.
 const $=id=>document.getElementById(id);
-const validPages=new Set(['dashboard','transactions','analytics','savings','insights','settings']);
+const validPages=new Set(['dashboard','transactions','analytics','savings','plan','insights','settings']);
 const TX_KEY='budgetingwise-guest-demo-transactions-v2',GOAL_KEY='budgetingwise-guest-demo-goals-v2';
 const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:2}).format(Number(n)||0);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -187,7 +187,7 @@
 #dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dash-budget-row,.bw-dash-goal-row,.bw-dash-bill-row) strong{color:#f6f7ff!important;font-size:13px!important}
 #dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dash-budget-track,.bw-dash-goal-track){height:10px!important;background:#303951!important;border-radius:999px!important;overflow:hidden!important;margin-top:6px!important}
 #dashboardView #page-dashboard.bw-approved-dashboard :is(.bw-dash-budget-track,.bw-dash-goal-track)>i{height:100%!important;border-radius:999px!important;background:linear-gradient(90deg,#7540e9,#c59bff)!important}
-#dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-goal-row:nth-child(3n+2) .bw-dash-goal-track>i{background:linear-gradient(90deg,#2877e8,#6ccaff)!important}
+#dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-goal-row:nth-child(3n/**/+2) .bw-dash-goal-track>i{background:linear-gradient(90deg,#2877e8,#6ccaff)!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-goal-row:nth-child(3n) .bw-dash-goal-track>i{background:linear-gradient(90deg,#d49a20,#ffe58a)!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-budget-row.watch .bw-dash-budget-track>i{background:linear-gradient(90deg,#c48b15,#ffe078)!important}
 #dashboardView #page-dashboard.bw-approved-dashboard .bw-dash-budget-row.over .bw-dash-budget-track>i{background:linear-gradient(90deg,#c52b62,#ff82a4)!important}

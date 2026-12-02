@@ -23,7 +23,7 @@
 #page-dashboard{animation:overviewEnter .35s ease both}
 @keyframes overviewEnter{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .overview-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px;padding:36px 38px;margin-bottom:24px;border-radius:26px;background:linear-gradient(115deg,#24204b 0%,#4d3caa 62%,#7661dc 100%);color:#fff;box-shadow:0 20px 48px rgba(67,48,151,.18)}
-.overview-hero:after{content:'';position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-115px;top:-155px;box-shadow:0 0 0 55px rgba(255,255,255,.045),0 0 0 115px rgba(255,255,255,.025);pointer-events:none}
+.overview-hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-115px;top:-155px;box-shadow:0 0 0 55px rgba(255,255,255,.045),0 0 0 115px rgba(255,255,255,.025);pointer-events:none}
 .overview-hero-copy,.overview-hero-action{position:relative;z-index:1}
 .overview-kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;font-weight:800;color:#ded8ff;margin-bottom:14px}
 .overview-kicker-dot{width:7px;height:7px;background:#b6ffdc;border-radius:50%;box-shadow:0 0 0 4px rgba(182,255,220,.13)}

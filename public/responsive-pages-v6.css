@@ -9,17 +9,17 @@
 #dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article{background:#fff!important;border:1px solid #e0e5f4!important;box-shadow:0 7px 22px #364b8a0c!important}
 #dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article span,#dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article small{color:#59688f!important}
 #dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article strong{color:#19275a!important;font-size:clamp(23px,2.4vw,31px)!important;opacity:1!important;visibility:visible!important}
-#dashboardView[data-display-mode=light] #page-transactions .tx-summary-card,#dashboardView[data-display-mode=light] #page-transactions .tx-stat-card,#dashboardView[data-display-mode=light] #page-transactions .tx-stat{background:#fff!important;color:#1a285b!important;border:1px solid #dfe5f5!important}
-#dashboardView[data-display-mode=light] #page-transactions .tx-summary-card *,#dashboardView[data-display-mode=light] #page-transactions .tx-stat-card *,#dashboardView[data-display-mode=light] #page-transactions .tx-stat *{color:#243364!important}
-#dashboardView[data-display-mode=light] #page-transactions .tx-summary-card strong,#dashboardView[data-display-mode=light] #page-transactions .tx-stat-card strong,#dashboardView[data-display-mode=light] #page-transactions .tx-stat strong{color:#152456!important}
-#dashboardView[data-display-mode=light] #page-transactions .tx-toolbar,#dashboardView[data-display-mode=light] #page-transactions .transaction-toolbar{background:#f6f7ff!important;border:1px solid #dfe4f5!important;color:#273467!important}
+
+
+
+
 #dashboardView[data-display-mode=light] #page-savings .goals-banner{background:linear-gradient(115deg,#ece6ff,#dedfff 65%,#e9f3ff)!important;color:#1c2860!important;border:1px solid #dcd8f8!important}
 #dashboardView[data-display-mode=light] #page-savings .goals-banner h3,#dashboardView[data-display-mode=light] #page-savings .goals-banner p,#dashboardView[data-display-mode=light] #page-savings .goals-banner strong{color:#1b2860!important}
 #dashboardView[data-display-mode=light] #page-insights .bw-intelligence-banner{background:linear-gradient(115deg,#e8e1ff,#f5f2ff 62%,#e7efff)!important}
 #dashboardView[data-display-mode=light] #page-insights .bw-intelligence-banner h3,#dashboardView[data-display-mode=light] #page-insights .bw-intelligence-banner span,#dashboardView[data-display-mode=light] #page-insights .bw-intelligence-banner p{color:#1a285d!important;text-shadow:none!important}
 #dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .premium-panel-head h3{color:#1c295d!important}
 #dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .premium-panel .muted,#dashboardView[data-display-mode=light] .page:not(.bw-v2-dashboard):not(#page-transactions) .premium-panel p{color:#53648c!important}
-#dashboardView[data-display-mode=light] #page-transactions .tx-empty,#dashboardView[data-display-mode=light] #page-transactions .tx-empty *,#dashboardView[data-display-mode=light] #page-analytics .analytics-category-list .muted{color:#56658c!important;opacity:1!important}
+#dashboardView[data-display-mode=light] #page-analytics .analytics-category-list .muted{color:#56658c!important;opacity:1!important}
 #dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading{background:linear-gradient(110deg,#292d4d,#322c5a)!important;border-color:#55547a!important;box-shadow:0 9px 24px #070a241e!important}
 #dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading h2,#dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading h2 .bw-semantic-icon{color:#f7f4ff!important}
 #dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .section-heading .eyebrow{color:#c6b2ff!important}
@@ -28,8 +28,8 @@
 #dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article{background:#252a49!important;border:1px solid #4b5075!important}
 #dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article strong{color:#fff!important;opacity:1!important;visibility:visible!important}
 #dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article span,#dashboardView[data-display-mode=dark] .page:not(.bw-v2-dashboard):not(#page-transactions) .insight-cards article small{color:#cbd0eb!important}
-#dashboardView[data-display-mode=dark] #page-transactions .tx-summary-card,#dashboardView[data-display-mode=dark] #page-transactions .tx-stat-card,#dashboardView[data-display-mode=dark] #page-transactions .tx-stat{background:#252a49!important;border:1px solid #4d5179!important}
-#dashboardView[data-display-mode=dark] #page-transactions .tx-summary-card *,#dashboardView[data-display-mode=dark] #page-transactions .tx-stat-card *,#dashboardView[data-display-mode=dark] #page-transactions .tx-stat *{color:#f1f0ff!important}
+
+
 #dashboardView[data-display-mode=dark] #page-savings .goals-banner{background:linear-gradient(115deg,#342d66,#453484)!important;border:1px solid #6154a0!important}
 #dashboardView[data-display-mode=dark] #page-savings .goals-banner h3,#dashboardView[data-display-mode=dark] #page-savings .goals-banner p{color:#f8f6ff!important}
 #dashboardView[data-display-mode=dark] #page-insights .bw-intelligence-banner{background:linear-gradient(115deg,#302d5d,#353258)!important}

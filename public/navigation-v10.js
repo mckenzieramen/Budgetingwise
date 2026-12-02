@@ -12,9 +12,8 @@ function show(page,{historyMode='push'}={}){
  const target=document.getElementById('page-'+page);
  if(!target)return false;
 
- root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.style.setProperty('display',active?(node.id==='page-transactions'?'flex':''):'none',active&&node.id!=='page-transactions'?'':'important');node.hidden=!active;if(active&&node.id!=='page-transactions')node.style.removeProperty('display');node.setAttribute('aria-hidden',String(!active))});
+ root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.hidden=!active;node.setAttribute('aria-hidden',String(!active))});
  root.querySelectorAll('.sidebar-nav [data-page]').forEach(node=>{const active=node.dataset.page===page;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));if(active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current')});
- if(page==='transactions'){target.parentElement.scrollTop=0;target.parentElement.style.setProperty('overflow-y','auto','important');for(const child of target.children){child.style.setProperty('visibility','visible','important');child.style.setProperty('opacity','1','important');child.style.setProperty('flex-shrink','0','important');}target.style.setProperty('visibility','visible','important');target.style.setProperty('opacity','1','important');target.style.setProperty('position','relative','important');target.style.setProperty('height','auto','important');target.style.setProperty('min-height','100%','important');target.style.setProperty('flex-shrink','0','important');target.style.setProperty('transform','none','important');}
  current=page;
  try{sessionStorage.setItem('budgetingwise-last-page',page)}catch(e){}
  const hash='#/'+page;
