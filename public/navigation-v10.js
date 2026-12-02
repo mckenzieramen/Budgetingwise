@@ -14,7 +14,7 @@ function show(page,{historyMode='push'}={}){
 
  root.querySelectorAll('.premium-content > .page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.hidden=!active;node.setAttribute('aria-hidden',String(!active))});
  root.querySelectorAll('.sidebar-nav [data-page]').forEach(node=>{const active=node.dataset.page===page;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));if(active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current')});
- current=page;
+ root.dataset.activeRoute=page; current=page;
  try{sessionStorage.setItem('budgetingwise-last-page',page)}catch(e){}
  const hash='#/'+page;
  if(location.hash!==hash&&historyMode!=='none')history[historyMode==='replace'?'replaceState':'pushState']({bwPage:page},'',hash);
