@@ -12,14 +12,14 @@ function show(page,{historyMode='push'}={}){
  const target=document.getElementById('page-'+page);
  if(!target)return false;
 
- root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.hidden=!active;node.setAttribute('aria-hidden',String(!active))});
+ root.querySelectorAll('.premium-content > .page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.hidden=!active;node.setAttribute('aria-hidden',String(!active))});
  root.querySelectorAll('.sidebar-nav [data-page]').forEach(node=>{const active=node.dataset.page===page;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));if(active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current')});
  current=page;
  try{sessionStorage.setItem('budgetingwise-last-page',page)}catch(e){}
  const hash='#/'+page;
  if(location.hash!==hash&&historyMode!=='none')history[historyMode==='replace'?'replaceState':'pushState']({bwPage:page},'',hash);
  document.title=labels[page]+' | Budgetingwise';
- const main=root.querySelector('.premium-main');if(main)main.scrollTop=0;
+ for(const node of root.querySelectorAll('.premium-main,.premium-content')){node.scrollTop=0;node.scrollLeft=0} if(page==='transactions'){target.hidden=false;target.classList.remove('hidden');target.style.setProperty('display','block','important');target.style.setProperty('visibility','visible','important');target.style.setProperty('opacity','1','important');}else{const tx=document.getElementById('page-transactions');tx?.style.removeProperty('display');}
  root.dispatchEvent(new CustomEvent('budgetingwise:page-change',{detail:{page}}));
  return true;
 }
