@@ -134,7 +134,7 @@ function updateDateRangeLabel(){
 function filterRows(){
  updateDateRangeLabel();
  const active=$('#page-transactions .tx-tab.active')?.dataset.txTab||'all',q=($('#txSearch')?.value||'').trim().toLowerCase(),cat=$('#txCategoryFilter')?.value||'all',from=$('#txFrom')?.value||'',to=$('#txTo')?.value||'';
- const rows=$('#transactionList tbody tr[data-done="1"]');
+ const rows=Array.from(document.querySelectorAll('#transactionList tbody tr[data-done="1"]'));
  const matches=rows.filter(r=>(active==='all'||r.dataset.type===active)&&(!q||r.textContent.toLowerCase().includes(q))&&(cat==='all'||r.dataset.cat===cat)&&(!from||r.dataset.date>=from)&&(!to||r.dataset.date<=to));
  matches.sort((a,b)=>($('#txSort')?.value==='old'?1:-1)*String(a.dataset.date).localeCompare(String(b.dataset.date)));
  const pageCount=Math.ceil(matches.length/PAGE_SIZE);
