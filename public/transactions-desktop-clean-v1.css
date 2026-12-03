@@ -686,3 +686,11 @@
 #dashboardView #page-transactions #transactionList .tx-actions button{display:inline-flex!important;width:32px!important;height:32px!important;margin:0 3px!important;background:#20243c!important;border:1px solid #353a55!important;color:#f1edff!important;font-size:16px!important}
 #dashboardView #page-transactions #transactionList .tx-actions .bw-record-delete{color:#ff8ba5!important}
 @media(min-width:801px){#dashboardView #page-transactions .transaction-toolbar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr)!important;margin-bottom:16px!important}#dashboardView #page-transactions .section-heading{margin-bottom:18px!important}#dashboardView #page-transactions .tx-summary{gap:14px!important;margin-bottom:20px!important}#dashboardView #page-transactions .tx-stat{min-height:108px!important;padding:14px!important}#dashboardView #page-transactions .tx-title{min-height:52px!important}#dashboardView #page-transactions .tx-pagination{min-height:50px!important}#dashboardView #page-transactions .tx-stat strong{font-size:clamp(16px,1.6vw,24px)!important}}
+
+#dashboardView #page-transactions .bw-control-icon,#dashboardView #page-transactions .tx-actions button svg{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#dashboardView #page-transactions .tx-tab{display:inline-flex!important;align-items:center!important;gap:7px!important}
+#dashboardView #page-transactions [data-tx-tab=income] .bw-control-icon{color:#49e4ae!important}
+#dashboardView #page-transactions [data-tx-tab=expense] .bw-control-icon{color:#ff89a4!important}
+#dashboardView #page-transactions .bw-tx-category-icon>.bw-unified-category{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:9px!important;padding:0!important}
+#dashboardView #page-transactions .bw-tx-category-icon{padding:0!important;background:transparent!important}
+#dashboardView #page-transactions .bw-tx-category-icon svg{width:19px!important;height:19px!important}
