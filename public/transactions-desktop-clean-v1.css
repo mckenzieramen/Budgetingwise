@@ -795,3 +795,12 @@ html body #dashboardView #page-transactions #transactionList table{height:100%!i
 html body #dashboardView #page-transactions #transactionList table tbody tr:not([hidden]),html body #dashboardView #page-transactions #transactionList table tbody td{height:clamp(28px,4.8vh,52px)!important;padding-top:4px!important;padding-bottom:4px!important}
 html body #dashboardView #page-transactions .tx-pagination{flex:none!important;min-height:38px!important;padding:6px 14px!important;margin:0!important}
 }
+
+/* Clean transaction section spacing, shared across screen sizes. */
+html body #dashboardView #page-transactions .tx-tabs{border:0!important;border-bottom:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important}
+html body #dashboardView #page-transactions .tx-tabs::before,html body #dashboardView #page-transactions .tx-tabs::after{content:none!important;display:none!important}
+html body #dashboardView #page-transactions .tx-summary{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:transparent!important}
+html body #dashboardView #page-transactions .tx-summary::before,html body #dashboardView #page-transactions .tx-summary::after{content:none!important;display:none!important}
+html body #dashboardView #page-transactions #addExpenseBtn2{display:none!important}
+@media(min-width:801px){html body #dashboardView #page-transactions .tx-tabs{margin-top:2px!important;margin-bottom:4px!important}html body #dashboardView #page-transactions .tx-summary{gap:12px!important;margin-bottom:4px!important}}
+@media(max-width:800px){html body #dashboardView #page-transactions .tx-tabs{margin:16px 0!important}html body #dashboardView #page-transactions .tx-summary{gap:10px!important;margin-bottom:16px!important}}
