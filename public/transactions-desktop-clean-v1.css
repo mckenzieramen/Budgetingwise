@@ -511,3 +511,26 @@
  #dashboardView #page-transactions .tx-reference-table thead th,
  #dashboardView #page-transactions .tx-reference-table tbody td{padding-left:12px!important;padding-right:12px!important}
 }
+
+
+/* Clean, single-line transaction action controls and accurate trial-account label */
+#dashboardView #page-transactions #transactionList .tx-actions{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ white-space:nowrap!important;
+}
+#dashboardView #page-transactions #transactionList .tx-actions button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:30px!important;width:30px!important;height:30px!important;padding:0!important;
+ border:1px solid #3a4059!important;border-radius:8px!important;
+ background:#1b2035!important;color:#cfd5e8!important;font-size:10px!important;
+}
+#dashboardView #page-transactions #transactionList .tx-actions button:hover{
+ border-color:#9271e9!important;background:#292342!important;color:#fff!important;
+}
+#dashboardView #page-transactions #transactionList .tx-actions .bw-record-delete{color:#f19aaf!important}
+#dashboardView #page-transactions #transactionList .tx-account{
+ color:#aeb6cc!important;font-size:10px!important;white-space:nowrap!important;
+}
+#dashboardView #page-transactions #transactionList .tx-no-actions{
+ color:#747d98!important;font-size:12px!important;
+}
