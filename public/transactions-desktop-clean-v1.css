@@ -634,3 +634,18 @@
  #dashboardView #page-transactions .tx-period-change{font-size:8px!important;padding:4px 6px!important}
  #dashboardView #page-transactions .tx-title h3{font-size:15px!important}
 }
+
+@media (min-width:801px){
+ #dashboardView #page-transactions .tx-date-range{position:relative!important;overflow:hidden!important}
+ #dashboardView #page-transactions .tx-date-range-label{display:block!important;flex:1 1 auto!important;min-width:0!important;color:#f4f2ff!important;font:600 13px Manrope,system-ui,sans-serif!important;white-space:nowrap!important}
+ #dashboardView #page-transactions .tx-date-range input{position:absolute!important;top:0!important;height:100%!important;width:50%!important;opacity:0!important;cursor:pointer!important;z-index:2!important}
+ #dashboardView #page-transactions .tx-date-range #txFrom{left:0!important}
+ #dashboardView #page-transactions .tx-date-range #txTo{right:0!important}
+}
+@media(max-width:800px){
+ #dashboardView #page-transactions .tx-date-range{position:relative!important;overflow:hidden!important}
+ #dashboardView #page-transactions .tx-date-range-label{display:block!important;flex:1 1 auto!important;min-width:0!important;color:inherit!important;font-size:12px!important;white-space:nowrap!important}
+ #dashboardView #page-transactions .tx-date-range input{position:absolute!important;top:0!important;height:100%!important;width:50%!important;opacity:0!important;z-index:2!important}
+ #dashboardView #page-transactions .tx-date-range #txFrom{left:0!important}
+ #dashboardView #page-transactions .tx-date-range #txTo{right:0!important}
+}
