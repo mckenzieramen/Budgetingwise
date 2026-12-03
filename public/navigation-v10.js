@@ -25,7 +25,6 @@ function show(page,{historyMode='push'}={}){
  document.title=labels[page]+' | Budgetingwise';
  for(const node of root.querySelectorAll('.premium-main,.premium-content')){node.scrollTop=0;node.scrollLeft=0}
  root.dispatchEvent(new CustomEvent('budgetingwise:page-change',{detail:{page}}));
- if(switching&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&target.animate){routeAnimation=target.animate([{opacity:0.72},{opacity:1}],{duration:160,easing:'ease-out'});}
  return true;
 }
 function routeClick(event){
