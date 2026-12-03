@@ -53,7 +53,7 @@ function decorateTable(){
    const actionCell=c[5];
    const hasRecordActions=!!actionCell.querySelector('button[data-record-id]');
    const isTrialRow=/trial\\s*data/i.test(actionCell.textContent);
-   const accountLabel=isTrialRow?'Trial Account':'Main Account';
+   const accountLabel=row.dataset.account||(isTrialRow?'Trial Account':'Main Account');
    const actions=hasRecordActions?actionCell.innerHTML:'<span class="tx-no-actions" aria-label="No row actions">—</span>';
    const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||'';
    row.dataset.type=type==='transfer'?'savings':type;
@@ -123,7 +123,13 @@ function renderPageButtons(pageCount){
  else indexes=[0,'ellipsis',pageIndex-1,pageIndex,pageIndex+1,'ellipsis',pageCount-1];
  nav.innerHTML=indexes.map(i=>i==='ellipsis'?'<span class="tx-page-ellipsis" aria-hidden="true">…</span>':`<button type="button" class="tx-page-number ${i===pageIndex?'active':''}" data-page-index="${i}" aria-current="${i===pageIndex?'page':'false'}">${i+1}</button>`).join('');
 }
+function updateDateRangeLabel(){
+ const label=$('#txDateRangeLabel');if(!label)return;
+ const fmt=value=>{if(!value)return'Any date';const d=new Date(value+'T00:00:00');return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(d)};
+ label.textContent=fmt($('#txFrom')?.value)+' – '+fmt($('#txTo')?.value);
+}
 function filterRows(){
+ updateDateRangeLabel();
  const active=$('#page-transactions .tx-tab.active')?.dataset.txTab||'all',q=($('#txSearch')?.value||'').trim().toLowerCase(),cat=$('#txCategoryFilter')?.value||'all',from=$('#txFrom')?.value||'',to=$('#txTo')?.value||'';
  const rows=$$('#transactionList tbody tr');
  const matches=rows.filter(r=>(active==='all'||r.dataset.type===active)&&(!q||r.textContent.toLowerCase().includes(q))&&(cat==='all'||r.dataset.cat===cat)&&(!from||r.dataset.date>=from)&&(!to||r.dataset.date<=to));
