@@ -16,7 +16,7 @@ function formatDisplayDate(value){
 }
 const I={grid:'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z',income:'M12 21V5m0 0-5 5m5-5 5 5',expense:'M12 3v16m0 0-5-5m5 5 5-5',net:'M5 7h14M7 4 4 7l3 3m10 4H5m12-3 3 3-3 3',calendar:'M5 4v3m14-3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v13H4V7a1 1 0 0 1 1-1Z',search:'m21 21-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',download:'M12 3v12m0 0-4-4m4 4 4-4M5 19h14',plus:'M12 5v14M5 12h14'};
 function upgrade(){const p=$('#page-transactions');if(!p||p.dataset.refV2)return;p.dataset.refV2='1';
- bind();enhanceModal();sync()}
+ bind();sync();try{enhanceModal()}catch(error){console.warn('Transaction modal enhancement skipped',error)}}
 let pageIndex=0;function bind(){
  for(const id of ['txFrom','txTo','txSort'])$('#'+id)?.addEventListener('change',()=>{pageIndex=0;filterRows()});
  $('#txPrev')?.addEventListener('click',()=>{pageIndex--;filterRows()});
@@ -28,7 +28,7 @@ let pageIndex=0;function bind(){
  $('#txCategoryFilter')?.addEventListener('change',()=>{pageIndex=0;filterRows()});
  $('#txExport')?.addEventListener('click',exportCsv);
 }
-function sync(){decorateTable();const list=$('#transactionList');if(!list)return;const observer=new MutationObserver(()=>{if(list.querySelector('tbody tr:not([data-done])')||list.querySelector('thead tr:not([data-done])'))window.bwRefreshTransactionTable();});observer.observe(list,{childList:true,subtree:true});}
+function sync(){decorateTable();const list=$('#transactionList');if(!list)return;const observer=new MutationObserver(()=>{if([...list.querySelectorAll('tbody tr,thead tr')].some(r=>r.children.length===6))window.bwRefreshTransactionTable();});observer.observe(list,{childList:true,subtree:true});}
 window.bwRefreshTransactionTable=()=>{upgrade();decorateTable();document.getElementById('page-transactions')?.classList.add('bw-data-loaded');};
 function decorateTable(){
  const list=$('#transactionList'),table=list?.querySelector('table');
@@ -37,12 +37,12 @@ function decorateTable(){
  table.classList.add('tx-reference-table');
  table.setAttribute('aria-label','Recent transactions');
  const head=table.querySelector('thead tr');
- if(head&&!head.dataset.done){
+ if(head&&head.children.length!==7){
    head.innerHTML='<th scope="col" class="tx-date-head">Date <span aria-hidden="true">↕</span></th><th scope="col">Type</th><th scope="col">Category</th><th scope="col">Description</th><th scope="col" class="tx-amount-head">Amount</th><th scope="col">Account</th><th scope="col" class="tx-actions-head">Actions</th>';
    head.dataset.done='1';
  }
  [...table.querySelectorAll('tbody tr')].forEach(row=>{
-   if(row.dataset.done)return;
+   if(row.dataset.done&&row.children.length===7)return;
    const c=[...row.children];
    if(c.length<6)return;
    const dateRaw=c[0].textContent.trim();
