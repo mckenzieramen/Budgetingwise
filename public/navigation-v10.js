@@ -11,6 +11,7 @@ function show(page,{historyMode='push'}={}){
  if(!visible())return false;if(!valid.has(page))page='dashboard';
  const target=document.getElementById('page-'+page);
  if(!target)return false;
+ if(current===page&&!target.hidden&&!target.classList.contains('hidden'))return true;
 
  root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.hidden=!active;node.setAttribute('aria-hidden',String(!active))});
  root.querySelectorAll('.sidebar-nav [data-page]').forEach(node=>{const active=node.dataset.page===page;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));if(active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current')});
