@@ -4,7 +4,7 @@ const esc=value=>String(value).replace(/[&<>]/g,char=>({"&":"&amp;","<":"&lt;","
 function icon(path){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`}
 function formatDisplayDate(value){
  const raw=String(value||'').trim();
- const match=raw.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+ const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
  if(match){
   const [,year,month,day]=match;
   const names=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
