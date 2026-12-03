@@ -566,10 +566,7 @@
  #dashboardView #page-transactions .tx-category-control>span{font-size:19px!important;color:#f2efff!important}
  #dashboardView #page-transactions .tx-category-control select{width:100%!important;height:100%!important;border:0!important;outline:0!important;background:transparent!important;color:#f2efff!important;font-size:14px!important}
  #dashboardView #page-transactions .tx-category-control select option{background:#171a32!important;color:#fff!important}
- #dashboardView #page-transactions .tx-date-range{display:flex!important;align-items:center!important;gap:11px!important;padding:0 15px!important}
  #dashboardView #page-transactions .tx-calendar-icon{font-size:19px!important;color:#f2efff!important}
- #dashboardView #page-transactions .tx-date-range input{width:112px!important;min-width:0!important;height:100%!important;padding:0!important;border:0!important;background:transparent!important;color:#f4f2ff!important;font:600 13px Manrope,system-ui,sans-serif!important;color-scheme:dark!important}
- #dashboardView #page-transactions .tx-date-range input::-webkit-calendar-picker-indicator{opacity:0;width:0;margin:0}
  #dashboardView #page-transactions .tx-date-dash{color:#aaa8c2!important;font-size:13px!important}
  #dashboardView #page-transactions .tx-tabs{display:flex!important;gap:10px!important;margin:0 0 20px!important;overflow:visible!important}
  #dashboardView #page-transactions .tx-tab{height:43px!important;padding:0 19px!important;border:1px solid #282d49!important;border-radius:24px!important;background:#11152a!important;color:#eeeafa!important;font-size:14px!important;font-weight:750!important}
@@ -618,8 +615,6 @@
 }
 @media(max-width:800px){
  #dashboardView #page-transactions .transaction-toolbar{grid-template-columns:1fr!important}
- #dashboardView #page-transactions .tx-date-range{display:flex!important;min-height:44px!important;align-items:center!important;gap:8px!important}
- #dashboardView #page-transactions .tx-date-range input{width:42%!important;min-width:0!important;background:transparent!important;color:inherit!important}
  #dashboardView #page-transactions .tx-pagination{flex-wrap:wrap!important}
  #dashboardView #page-transactions .tx-pagination>span:first-child{width:100%!important}
  #dashboardView #page-transactions .tx-pagination-pages{max-width:100%!important;overflow:auto!important}
@@ -636,18 +631,10 @@
 }
 
 @media (min-width:801px){
- #dashboardView #page-transactions .tx-date-range{position:relative!important;overflow:hidden!important}
  #dashboardView #page-transactions .tx-date-range-label{display:block!important;flex:1 1 auto!important;min-width:0!important;color:#f4f2ff!important;font:600 13px Manrope,system-ui,sans-serif!important;white-space:nowrap!important}
- #dashboardView #page-transactions .tx-date-range input{position:absolute!important;top:0!important;height:100%!important;width:50%!important;opacity:0!important;cursor:pointer!important;z-index:2!important}
- #dashboardView #page-transactions .tx-date-range #txFrom{left:0!important}
- #dashboardView #page-transactions .tx-date-range #txTo{right:0!important}
 }
 @media(max-width:800px){
- #dashboardView #page-transactions .tx-date-range{position:relative!important;overflow:hidden!important}
  #dashboardView #page-transactions .tx-date-range-label{display:block!important;flex:1 1 auto!important;min-width:0!important;color:inherit!important;font-size:12px!important;white-space:nowrap!important}
- #dashboardView #page-transactions .tx-date-range input{position:absolute!important;top:0!important;height:100%!important;width:50%!important;opacity:0!important;z-index:2!important}
- #dashboardView #page-transactions .tx-date-range #txFrom{left:0!important}
- #dashboardView #page-transactions .tx-date-range #txTo{right:0!important}
 }
 
 @media(min-width:801px){
@@ -664,9 +651,6 @@
 
 /* Transaction layout: readable density, one date control, six visible rows. */
 #dashboardView #page-transactions .tx-date-range{position:relative!important;display:flex!important;align-items:center!important;overflow:hidden!important}
-#dashboardView #page-transactions .tx-date-range input[type=date]{position:absolute!important;inset:0 auto 0 0!important;width:50%!important;height:100%!important;opacity:0!important;z-index:3!important;cursor:pointer!important}
-#dashboardView #page-transactions .tx-date-range input#txTo{left:50%!important}
-#dashboardView #page-transactions .tx-date-range input::-webkit-calendar-picker-indicator{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer!important}
 #dashboardView #page-transactions .tx-date-dash{display:none!important}
 #dashboardView #page-transactions .tx-date-range-label{font-size:13px!important;white-space:nowrap!important}
 #dashboardView #page-transactions #transactionList tr[hidden]{display:none!important}
@@ -725,6 +709,15 @@
 #dashboardView #page-transactions #transactionList .tx-amount.income{color:#4eddb2!important}
 #dashboardView #page-transactions #transactionList .tx-amount.expense{color:#f58ca5!important}
 #dashboardView #page-transactions .tx-search:before,#dashboardView #page-transactions .tx-search:after{content:none!important;display:none!important}
-#dashboardView #page-transactions #txDateRangeLabel{display:none!important}
-#dashboardView #page-transactions .tx-date-range input{position:static!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 #dashboardView #page-transactions #transactionList{min-height:354px}
+
+/* Single native date range and consistent SVG sizing. */
+#dashboardView #page-transactions .tx-date-range{display:flex!important;align-items:center!important;gap:10px!important;padding:0 12px!important;min-height:44px!important;overflow:visible!important}
+#dashboardView #page-transactions #txDateRangeLabel{display:none!important}
+#dashboardView #page-transactions .tx-date-range>svg{display:none!important}
+#dashboardView #page-transactions .tx-date-range input[type=date]{position:static!important;inset:auto!important;flex:1 1 0!important;width:0!important;min-width:0!important;height:40px!important;opacity:1!important;visibility:visible!important;color:#f4f2ff!important;color-scheme:dark!important;background:transparent!important;border:0!important;padding:0 4px!important;font:600 12px Manrope,system-ui,sans-serif!important}
+#dashboardView #page-transactions .tx-date-range input::-webkit-calendar-picker-indicator{position:static!important;width:15px!important;height:15px!important;opacity:.85!important;margin:0!important;cursor:pointer}
+#dashboardView #page-transactions .tx-date-dash{display:block!important;color:#a5abc1!important}
+#dashboardView #page-transactions .bw-control-icon,#dashboardView #page-transactions .tx-stat>i svg,#dashboardView #page-transactions .tx-actions button svg{width:18px!important;height:18px!important;flex:none!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;transform:none!important}
+#dashboardView #page-transactions .tx-stat>i{display:grid!important;place-items:center!important;flex:none!important}
+#dashboardView #page-transactions .tx-actions button{display:inline-flex!important;align-items:center!important;justify-content:center!important}
