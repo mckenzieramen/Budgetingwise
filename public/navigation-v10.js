@@ -7,12 +7,15 @@ if(!root||window.bwNavigate)return;
 const pageFromHash=()=>{const m=location.hash.match(/^#\/([a-z]+)$/);return m&&valid.has(m[1])?m[1]:null};
 const visible=()=>!root.classList.contains('hidden');
 let current=null;
+let routeAnimation=null;
 function show(page,{historyMode='push'}={}){
  if(!visible())return false;if(!valid.has(page))page='dashboard';
  const target=document.getElementById('page-'+page);
  if(!target)return false;
  if(current===page&&!target.hidden&&!target.classList.contains('hidden'))return true;
 
+ const switching=current!==null&&current!==page;
+ routeAnimation?.cancel();routeAnimation=null;
  root.querySelectorAll('.page').forEach(node=>{const active=node===target;node.classList.toggle('hidden',!active);node.hidden=!active;node.setAttribute('aria-hidden',String(!active))});
  root.querySelectorAll('.sidebar-nav [data-page]').forEach(node=>{const active=node.dataset.page===page;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));if(active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current')});
  root.dataset.activeRoute=page; current=page;
@@ -22,6 +25,7 @@ function show(page,{historyMode='push'}={}){
  document.title=labels[page]+' | Budgetingwise';
  for(const node of root.querySelectorAll('.premium-main,.premium-content')){node.scrollTop=0;node.scrollLeft=0}
  root.dispatchEvent(new CustomEvent('budgetingwise:page-change',{detail:{page}}));
+ if(switching&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&target.animate){routeAnimation=target.animate([{opacity:0.72},{opacity:1}],{duration:160,easing:'ease-out'});}
  return true;
 }
 function routeClick(event){
