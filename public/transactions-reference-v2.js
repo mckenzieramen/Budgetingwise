@@ -7,7 +7,7 @@ function formatDisplayDate(value){
  const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
  if(match){
   const [,year,month,day]=match;
-  const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const names=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
   return names[Number(month)-1]+' '+day+', '+year;
  }
  const parsed=new Date(raw);
@@ -44,7 +44,8 @@ function decorateTable(){
    if(row.dataset.done)return;
    const c=[...row.children];
    if(c.length<6)return;
-   const dateRaw=c[0].textContent.trim();\n   const date=formatDisplayDate(dateRaw);
+   const dateRaw=c[0].textContent.trim();
+   const date=formatDisplayDate(dateRaw);
    const typeRaw=c[1].textContent.trim().toLowerCase();
    const type=typeRaw==='savings'?'transfer':typeRaw;
    const cat=c[2].textContent.trim();
@@ -55,9 +56,10 @@ function decorateTable(){
    const isTrialRow=/trial\\s*data/i.test(actionCell.textContent);
    const accountLabel=row.dataset.account||(isTrialRow?'Trial Account':'Main Account');
    const actions=hasRecordActions?actionCell.innerHTML:'<span class="tx-no-actions" aria-label="No row actions">—</span>';
-   const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||'';
+   const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||c[2].querySelector('.bw-tx-category-glyph')?.innerHTML||'';
    row.dataset.type=type==='transfer'?'savings':type;
    row.dataset.date=dateRaw;
+   row.dataset.amount=amount;
    row.dataset.amount=amount;
    row.dataset.cat=cat;
    row.innerHTML=`<td class="tx-date">${esc(date)}</td>
@@ -81,7 +83,7 @@ function updateSummary(rows){
  const from=$('#txFrom')?.value||'',to=$('#txTo')?.value||'';
  const inRange=rows.filter(r=>(!from||r.dataset.date>=from)&&(!to||r.dataset.date<=to));
  let income=0,expense=0,transfer=0;
- inRange.forEach(r=>{const amount=amountValue(r.dataset.amount);if(r.dataset.type==='income')income+=amount;else if(r.dataset.type==='savings')transfer+=amount;else expense+=amount});
+ inRange.forEach(r=>{const amount=Math.abs(amountValue(r.dataset.amount));if(r.dataset.type==='income')income+=amount;else if(r.dataset.type==='savings')transfer+=amount;else expense+=amount});
  const net=income-expense-transfer;
  if($('#txIncome'))$('#txIncome').textContent=money(income);
  if($('#txExpense'))$('#txExpense').textContent=money(expense);
@@ -93,7 +95,7 @@ function updateSummary(rows){
   let badge=card.querySelector('.tx-period-change');
   if(!badge){badge=document.createElement('small');badge.className='tx-period-change';card.querySelector('div')?.append(badge)}
   if(previous===null){badge.textContent='— vs. last period';badge.className='tx-period-change neutral';return}
-  const delta=previous===0?(current===0?0:100):((current-previous)/Math.abs(previous))*100;
+  if(previous===0&&current!==0){badge.textContent='No prior baseline';badge.className='tx-period-change neutral';return} const delta=previous===0?0:((current-previous)/Math.abs(previous))*100;
   const positive=kind==='expense'?delta<=0:delta>=0;
   badge.className='tx-period-change '+(positive?'positive':'negative');
   badge.textContent=(delta>=0?'▲ ':'▼ ')+Math.abs(delta).toFixed(1)+'% vs. last period';
@@ -107,7 +109,7 @@ function updateSummary(rows){
   const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   const prevRows=rows.filter(r=>r.dataset.date>=iso(prevStart)&&r.dataset.date<=iso(prevEnd));
   previous={income:0,expense:0,transfer:0};
-  prevRows.forEach(r=>{const amount=amountValue(r.dataset.amount);if(r.dataset.type==='income')previous.income+=amount;else if(r.dataset.type==='savings')previous.transfer+=amount;else previous.expense+=amount});
+  prevRows.forEach(r=>{const amount=Math.abs(amountValue(r.dataset.amount));if(r.dataset.type==='income')previous.income+=amount;else if(r.dataset.type==='savings')previous.transfer+=amount;else previous.expense+=amount});
  }
  setBadge('income',income,previous?previous.income:null);
  setBadge('expense',expense,previous?previous.expense:null);
@@ -151,7 +153,7 @@ function filterRows(){
  if($('#txNext'))$('#txNext').disabled=pageCount===0||pageIndex>=pageCount-1;
  renderPageButtons(pageCount);
 }
-function exportCsv(){const rows=$$('#transactionList tbody tr[data-match="1"]').map(r=>[...r.children].slice(1,7).map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\n/g,' ')+'"').join(','));const csv='Date,Description,Category,Type,Amount,Account\n'+rows.join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budgetingwise-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
+function exportCsv(){const rows=$$('#transactionList tbody tr[data-match="1"]').map(r=>[...r.children].slice(0,6).map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\n/g,' ')+'"').join(','));const csv='Date,Type,Category,Description,Amount,Account\n'+rows.join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budgetingwise-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
 function enhanceModal(){const m=$('#modal .bw-premium-transaction-modal'),f=$('#transactionForm');if(!m||!f||m.dataset.refV2)return;m.dataset.refV2='1';const title=$('#modalTitle');if(title)title.textContent='Add Transaction';const type=$('#txType');if(type){const lab=type.closest('label');lab?.classList.add('tx-type-field');lab?.insertAdjacentHTML('afterend',`<div class="tx-type-switch"><button type="button" data-v="income">↑ Income</button><button type="button" data-v="expense">↓ Expense</button><button type="button" data-v="savings">⇄ Transfer</button></div>`);lab.style.display='none';const syncType=()=>$$('.tx-type-switch button').forEach(button=>{const active=button.dataset.v===type.value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});type.addEventListener('change',syncType);syncType();m.addEventListener('click',e=>{const b=e.target.closest('.tx-type-switch button');if(!b)return;type.value=b.dataset.v;type.dispatchEvent(new Event('change',{bubbles:true}));})}}
 function boot(){
  const from=$('#txFrom'),to=$('#txTo');
