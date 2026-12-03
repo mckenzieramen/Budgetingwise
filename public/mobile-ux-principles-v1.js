@@ -13,7 +13,7 @@
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
  })[name]||'';
  const svg=(name)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon(name)+'</svg>';
- const button=(id,label,name,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'" aria-label="'+label+'">'+svg(name)+(name==='plus'?'<span class="bw-add-icon">'+svg('plus')+'</span>':'')+(name==='plus'?'': '<span>'+label+'</span>')+'</button>';
+ const button=(id,label,name,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'" aria-label="'+label+'">'+(name==='plus'?'<span class="bw-add-icon">'+svg('plus')+'</span>':svg(name))+(name==='plus'?'': '<span>'+label+'</span>')+'</button>';
  function mount(){
   if(!root.isConnected||root.querySelector('#bwMobileDock'))return;
   const main=root.querySelector('.premium-main');
