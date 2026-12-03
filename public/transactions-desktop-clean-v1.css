@@ -781,21 +781,22 @@ html body #dashboardView #page-transactions #transactionList thead{display:table
 html body #dashboardView #page-transactions #transactionList th{background:#20253b!important;color:#e6e9f5!important}
 }
 
-/* Fit the transaction workspace to the available desktop viewport. */
+/* Desktop workspace: one consistent spacing system. */
 @media(min-width:801px) and (min-height:650px){
 html body #dashboardView:has(#page-transactions:not(.hidden):not([hidden])) .premium-main{height:100dvh!important;overflow:hidden!important;min-height:0!important}
 html body #dashboardView:has(#page-transactions:not(.hidden):not([hidden])) .premium-content{height:100%!important;min-height:0!important;overflow:hidden!important}
-html body #dashboardView #page-transactions:not(.hidden):not([hidden]){display:flex!important;flex-direction:column!important;box-sizing:border-box!important;height:100%!important;min-height:0!important;gap:20px!important;padding:20px 24px 24px!important;overflow:hidden!important}
+html body #dashboardView #page-transactions:not(.hidden):not([hidden]){display:flex!important;flex-direction:column!important;box-sizing:border-box!important;height:100%!important;min-height:0!important;gap:clamp(12px,2vh,22px)!important;padding:20px 24px 24px!important;overflow:hidden!important}
 html body #dashboardView #page-transactions :is(.section-heading,.transaction-toolbar,.tx-tabs,.tx-summary){flex:none!important;margin:0!important}
-html body #dashboardView #page-transactions .tx-stat{min-height:76px!important;padding:10px 14px!important}
+html body #dashboardView #page-transactions .tx-stat{box-sizing:border-box!important;height:clamp(96px,13vh,120px)!important;min-height:0!important;padding:14px!important;align-items:center!important}
+html body #dashboardView #page-transactions .tx-stat strong{font-size:clamp(19px,1.6vw,25px)!important;font-variant-numeric:tabular-nums}
 html body #dashboardView #page-transactions .tx-panel{flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;margin:0!important}
-html body #dashboardView #page-transactions .tx-title{flex:none!important;min-height:44px!important;padding:8px 14px!important}
+html body #dashboardView #page-transactions .tx-title{flex:none!important;min-height:52px!important;padding:10px 16px!important;align-items:center!important}
+html body #dashboardView #page-transactions .tx-title label{display:flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important}
 html body #dashboardView #page-transactions #transactionList{flex:1 1 0!important;min-height:0!important;overflow:auto!important}
 html body #dashboardView #page-transactions #transactionList table{height:100%!important}
-html body #dashboardView #page-transactions #transactionList table tbody tr:not([hidden]),html body #dashboardView #page-transactions #transactionList table tbody td{height:clamp(32px,5.8vh,60px)!important;padding-top:4px!important;padding-bottom:4px!important}
-html body #dashboardView #page-transactions .tx-pagination{flex:none!important;min-height:38px!important;padding:6px 14px!important;margin:0!important}
+html body #dashboardView #page-transactions #transactionList table tbody tr:not([hidden]),html body #dashboardView #page-transactions #transactionList table tbody td{height:clamp(32px,5.8vh,60px)!important;padding-top:4px!important;padding-bottom:4px!important;font-size:12px!important}
+html body #dashboardView #page-transactions .tx-pagination{flex:none!important;min-height:44px!important;padding:8px 16px!important;margin:0!important}
 }
-
 /* Clean transaction section spacing, shared across screen sizes. */
 html body #dashboardView #page-transactions .tx-tabs{border:0!important;border-bottom:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important}
 html body #dashboardView #page-transactions .tx-tabs::before,html body #dashboardView #page-transactions .tx-tabs::after{content:none!important;display:none!important}
