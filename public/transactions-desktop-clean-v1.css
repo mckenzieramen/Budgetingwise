@@ -744,7 +744,7 @@ html body #dashboardView #page-transactions .tx-date-range input[type=date]{font
 html body #dashboardView #page-transactions .tx-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:0!important}
 html body #dashboardView #page-transactions .tx-tab{flex:0 0 auto!important;min-height:34px!important;padding:6px 10px!important;font-size:11px!important}
 html body #dashboardView #page-transactions .tx-summary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-html body #dashboardView #page-transactions .tx-stat{box-sizing:border-box!important;min-width:0!important;min-height:92px!important;padding:10px!important;display:flex!important;gap:8px!important;align-items:center!important}
+html body #dashboardView #page-transactions .tx-stat{box-sizing:border-box!important;min-width:0!important;min-height:112px!important;padding:12px!important;display:flex!important;flex-direction:column!important;gap:7px!important;align-items:flex-start!important;background:#20253b!important;color:#f4f3fb!important;border:1px solid #353950!important;border-radius:12px!important}
 html body #dashboardView #page-transactions .tx-stat>i{width:30px!important;height:30px!important}
 html body #dashboardView #page-transactions .tx-stat strong{font-size:clamp(13px,3.7vw,18px)!important;white-space:nowrap!important}
 html body #dashboardView #page-transactions .tx-stat span{font-size:10px!important}
@@ -759,4 +759,24 @@ html body #dashboardView #page-transactions #transactionList table :is(td,th){di
 html body #dashboardView #page-transactions .tx-pagination{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px!important;padding:12px 8px!important}
 html body #dashboardView #page-transactions #txPageLabel{flex:0 0 100%!important;text-align:center!important}
 html body #dashboardView #page-transactions .tx-pagination-pages{display:flex!important;gap:4px!important}
+}
+
+@media(max-width:800px){
+html body #dashboardView #page-transactions .tx-stat>i{display:grid!important;visibility:visible!important;opacity:1!important;background:#303653!important;color:#bba1ff!important}
+html body #dashboardView #page-transactions .tx-stat>i svg{display:block!important;visibility:visible!important;opacity:1!important}
+html body #dashboardView #page-transactions .tx-stat.income>i{color:#4eddb2!important}
+html body #dashboardView #page-transactions .tx-stat.expense>i{color:#f58ca5!important}
+html body #dashboardView #page-transactions .tx-stat>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;width:100%!important}
+html body #dashboardView #page-transactions .tx-stat :is(span,strong){display:block!important;color:#f4f3fb!important;margin:0!important;line-height:1.25!important}
+html body #dashboardView #page-transactions .tx-stat:after{display:none!important}
+html body #dashboardView #page-transactions :is(.tx-panel,.tx-title,.tx-pagination){background:#171b2e!important;color:#e6e9f5!important}
+html body #dashboardView #page-transactions .tx-title h3{color:#f4f3fb!important;margin:0!important}
+html body #dashboardView #page-transactions #txSort{background:#252a42!important;color:#f4f3fb!important}
+html body #dashboardView #page-transactions .tx-tab{background:#20243a!important;color:#dce0ef!important}
+html body #dashboardView #page-transactions .tx-tab.active{background:#7137d9!important;color:white!important}
+html body #dashboardView #page-transactions .tx-head-actions button{background:#252a42!important;color:#f4f3fb!important;min-height:38px!important}
+html body #dashboardView #page-transactions #addExpenseBtn2{background:#7137d9!important}
+html body #dashboardView #page-transactions #transactionList{overflow-x:auto!important}
+html body #dashboardView #page-transactions #transactionList thead{display:table-header-group!important}
+html body #dashboardView #page-transactions #transactionList th{background:#20253b!important;color:#e6e9f5!important}
 }
