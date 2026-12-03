@@ -694,3 +694,26 @@
 #dashboardView #page-transactions .bw-tx-category-icon>.bw-unified-category{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:9px!important;padding:0!important}
 #dashboardView #page-transactions .bw-tx-category-icon{padding:0!important;background:transparent!important}
 #dashboardView #page-transactions .bw-tx-category-icon svg{width:19px!important;height:19px!important}
+
+/* Approved reference final */
+@media(min-width:801px){
+#dashboardView #page-transactions:not(.hidden):not([hidden]){background:#0d1022!important;padding:20px 24px!important}
+#dashboardView #page-transactions .tx-summary{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+#dashboardView #page-transactions .tx-stat{min-height:112px!important;align-items:flex-start!important}
+#dashboardView #page-transactions .tx-stat>div{min-width:0!important}
+#dashboardView #page-transactions .tx-stat strong{font-size:clamp(17px,1.5vw,25px)!important}
+#dashboardView #page-transactions .tx-panel{background:#111427!important}
+#dashboardView #page-transactions #transactionList table.tx-reference-table{min-width:850px!important;table-layout:fixed!important}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(1){width:12%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(2){width:10%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(3){width:19%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(4){width:23%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(5){width:13%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(6){width:15%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table th:nth-child(7){width:8%}
+#dashboardView #page-transactions #transactionList table.tx-reference-table td{height:52px!important;padding:8px 12px!important;font-size:14px!important}
+#dashboardView #page-transactions #transactionList .tx-actions button{background:transparent!important;border:0!important;width:28px!important;margin:0!important}
+#dashboardView #page-transactions #transactionList .tx-cat{gap:10px!important}
+#dashboardView #page-transactions #transactionList .bw-tx-category-icon{width:36px!important;height:36px!important;min-width:36px!important}
+#dashboardView #page-transactions .tx-pagination{background:#171a30!important;border-radius:0 0 14px 14px!important}
+}
