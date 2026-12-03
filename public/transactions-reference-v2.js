@@ -148,6 +148,7 @@ function filterRows(){
   for(let i=0;i<matches.length;i++){if(body.children[i]!==matches[i])body.insertBefore(matches[i],body.children[i]||null)}
   queueMicrotask(()=>{list.dataset.busy=''});
  }
+ if(body){body.querySelectorAll('.tx-empty-slot').forEach(r=>r.remove());for(let i=visible.size;i<PAGE_SIZE;i++){const r=document.createElement('tr');r.className='tx-empty-slot';r.setAttribute('aria-hidden','true');r.innerHTML='<td colspan="7">&nbsp;</td>';body.append(r);}}
  updateSummary(rows);
  if($('#txVisibleCount'))$('#txVisibleCount').textContent='('+matches.length+')';
  if($('#txPageLabel'))$('#txPageLabel').textContent=matches.length?'Showing '+(pageIndex*PAGE_SIZE+1)+'–'+Math.min(matches.length,pageIndex*PAGE_SIZE+PAGE_SIZE)+' of '+matches.length+' transactions':'Showing 0 transactions';
@@ -158,6 +159,9 @@ function filterRows(){
 }
 function exportCsv(){const rows=$$('#transactionList tbody tr[data-match="1"]').map(r=>[...r.children].slice(0,6).map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\n/g,' ')+'"').join(','));const csv='Date,Type,Category,Description,Amount,Account\n'+rows.join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budgetingwise-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
 function enhanceModal(){const m=$('#modal .bw-premium-transaction-modal'),f=$('#transactionForm');if(!m||!f||m.dataset.refV2)return;m.dataset.refV2='1';const title=$('#modalTitle');if(title)title.textContent='Add Transaction';const type=$('#txType');if(type){const lab=type.closest('label');lab?.classList.add('tx-type-field');lab?.insertAdjacentHTML('afterend',`<div class="tx-type-switch"><button type="button" data-v="income">↑ Income</button><button type="button" data-v="expense">↓ Expense</button><button type="button" data-v="savings">⇄ Transfer</button></div>`);lab.style.display='none';const syncType=()=>$$('.tx-type-switch button').forEach(button=>{const active=button.dataset.v===type.value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});type.addEventListener('change',syncType);syncType();m.addEventListener('click',e=>{const b=e.target.closest('.tx-type-switch button');if(!b)return;type.value=b.dataset.v;type.dispatchEvent(new Event('change',{bubbles:true}));})}}
+window.bwConfirmDeleteTransaction=()=>new Promise(resolve=>{
+ const d=document.createElement('dialog');d.className='bw-delete-confirm';d.innerHTML='<div class="bw-delete-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></div><h2>Delete transaction?</h2><p>This transaction will be permanently removed. This action cannot be undone.</p><form method="dialog"><button value="cancel" autofocus>Cancel</button><button value="delete" class="bw-delete-danger">Delete transaction</button></form>';document.body.append(d);d.addEventListener('close',()=>{const ok=d.returnValue==='delete';d.remove();resolve(ok)},{once:true});d.showModal();
+});
 function boot(){
  const from=$('#txFrom'),to=$('#txTo');
  const localISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
