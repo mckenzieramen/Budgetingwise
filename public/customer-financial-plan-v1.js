@@ -48,6 +48,17 @@ const style=document.createElement('style');style.textContent=`
 #page-plan .bp-bar{height:16px}
 @media(max-width:1050px){#page-plan .bp-grid{grid-template-columns:1fr}}
 @media(max-width:650px){#page-plan .bp-grid>div>.bp-row{grid-template-columns:1fr}#page-plan .bp{padding:10px}}
+
+#dashboardView #page-plan{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#dashboardView #page-plan:has(>.bp)>:not(.bp){display:none!important}
+#dashboardView #page-plan>.bp{width:100%!important;max-width:none!important;margin:0!important;padding:16px!important;min-height:calc(100vh - 85px)}
+#dashboardView #page-plan .bp h2,#dashboardView #page-plan .bp h3{color:#f5f3ff!important}
+#dashboardView #page-plan .bp small,#dashboardView #page-plan .bp p,#dashboardView #page-plan .bp label{color:#c7bfdc!important}
+#dashboardView #page-plan .bp input,#dashboardView #page-plan .bp select{background:#25203d!important;color:#f5f3ff!important;border:1px solid #51436e!important;box-shadow:none!important;color-scheme:dark}
+#dashboardView #page-plan .bp-grid{grid-template-columns:minmax(0,72fr) minmax(220px,28fr)}
+#dashboardView #page-plan .bp> .bp-row>div:last-child{flex:0 1 220px}
+#dashboardView #page-plan .bp> .bp-row input{width:100%}
+@media(max-width:1000px){#dashboardView #page-plan .bp-grid{grid-template-columns:1fr}}
 `;document.head.append(style);
 const mount=document.createElement('section');mount.className='bp';page.replaceChildren(mount);
 const groups=['Needs','Wants','Savings'],colors=['#ba78f5','#49b9ee','#3dd6a0'];const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(n||0);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
