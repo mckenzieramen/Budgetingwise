@@ -7,9 +7,45 @@ function upgrade(){const p=$('#page-transactions');if(!p||p.dataset.refV2)return
  bind();enhanceModal();sync()}
 let pageIndex=0;function bind(){for(const id of ['txFrom','txTo','txSort'])$('#'+id)?.addEventListener('change',()=>{pageIndex=0;filterRows()});$('#txPrev')?.addEventListener('click',()=>{pageIndex--;filterRows()});$('#txNext')?.addEventListener('click',()=>{pageIndex++;filterRows()});const p=$('#page-transactions');p?.addEventListener('click',e=>{const t=e.target.closest('[data-tx-tab]');if(t){$$('#page-transactions .tx-tab').forEach(x=>x.classList.toggle('active',x===t));filterRows()} });$('#txSearch')?.addEventListener('input',()=>{pageIndex=0;filterRows()});$('#txCategoryFilter')?.addEventListener('change',()=>{pageIndex=0;filterRows()});$('#txExport')?.addEventListener('click',exportCsv)}
 function sync(){const list=$('#transactionList');if(!list)return;decorateTable();const mo=new MutationObserver(()=>{mo.disconnect();try{list.dataset.busy='';decorateTable()}catch(error){console.error('Transaction decoration failed',error);list.dataset.busy='';list.querySelectorAll('tbody tr').forEach(r=>r.hidden=false)}finally{mo.observe(list,{childList:true,subtree:true})}});mo.observe(list,{childList:true,subtree:true});}
-function decorateTable(){const list=$('#transactionList'),table=list?.querySelector('table');if(!table){syncCategoryFilter([]);filterRows();return}list.dataset.busy='1';table.classList.add('tx-reference-table');const head=table.querySelector('thead tr');if(head&&!head.dataset.done){head.dataset.done='1';head.innerHTML='<th><input type="checkbox" aria-label="Select all"></th><th>Date ↕</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th>Account</th><th>Actions</th>'}
- [...table.querySelectorAll('tbody tr')].forEach(row=>{if(row.dataset.done)return;const c=[...row.children];if(c.length<6)return;const date=c[0].textContent.trim(),type=c[1].textContent.trim(),cat=c[2].textContent.trim(),desc=c[3].textContent.trim(),amount=c[4].textContent.trim(),actions=c[5].innerHTML;row.dataset.type=type.toLowerCase();row.dataset.date=date;row.dataset.cat=cat;row.innerHTML=`<td><input type="checkbox" aria-label="Select transaction"></td><td class="tx-date">${esc(date)}</td><td><div class="tx-desc"><strong>${esc(desc)}</strong><small>${type==='savings'?'Transfer to savings':'Transaction activity'}</small></div></td><td><span class="tx-cat ${cat.toLowerCase().replace(/[^a-z]+/g,'-')}"><i class="bw-tx-category-icon">${cat ? window.bwCategoryIcon?.(cat,row.dataset.categoryIcon) || '' : ''}</i>${esc(cat)}</span></td><td><span class="tx-type ${type}">${type==='savings'?'Transfer':type[0]?.toUpperCase()+type.slice(1)}</span></td><td class="tx-amount ${type}">${type==='income'?'+':'-'}${esc(amount.replace(/^[-+−]/,''))}</td><td>Main Account</td><td class="tx-actions">${actions}</td>`;row.dataset.done='1'});
- syncCategoryFilter([...table.querySelectorAll('tbody tr')]);list.dataset.busy='';filterRows()}
+function decorateTable(){
+ const list=$('#transactionList'),table=list?.querySelector('table');
+ if(!table){syncCategoryFilter([]);filterRows();return}
+ list.dataset.busy='1';
+ table.classList.add('tx-reference-table');
+ table.setAttribute('aria-label','Recent transactions');
+ const head=table.querySelector('thead tr');
+ if(head){
+   head.innerHTML='<th scope="col" class="tx-date-head">Date <span aria-hidden="true">↕</span></th><th scope="col">Type</th><th scope="col">Category</th><th scope="col">Description</th><th scope="col" class="tx-amount-head">Amount</th><th scope="col">Account</th><th scope="col" class="tx-actions-head">Actions</th>';
+   head.dataset.done='1';
+ }
+ [...table.querySelectorAll('tbody tr')].forEach(row=>{
+   if(row.dataset.done)return;
+   const c=[...row.children];
+   if(c.length<6)return;
+   const date=c[0].textContent.trim();
+   const typeRaw=c[1].textContent.trim().toLowerCase();
+   const type=typeRaw==='savings'?'transfer':typeRaw;
+   const cat=c[2].textContent.trim();
+   const desc=c[3].textContent.trim();
+   const amount=c[4].textContent.trim();
+   const actions=c[5].innerHTML;
+   const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||'';
+   row.dataset.type=type==='transfer'?'savings':type;
+   row.dataset.date=date;
+   row.dataset.cat=cat;
+   row.innerHTML=`<td class="tx-date">${esc(date)}</td>
+    <td class="tx-type-cell"><span class="tx-type ${type}">${type==='transfer'?'Transfer':type==='income'?'Income':'Expense'}</span></td>
+    <td class="tx-category-cell"><span class="tx-cat"><i class="bw-tx-category-icon">${categoryIcon}</i><span>${esc(cat)}</span></span></td>
+    <td class="tx-description-cell"><div class="tx-desc"><strong>${esc(desc)}</strong><small>${type==='transfer'?'Transfer to savings':'Transaction activity'}</small></div></td>
+    <td class="tx-amount ${type}">${type==='income'?'+':'−'}${esc(amount.replace(/^[-+−]/,''))}</td>
+    <td class="tx-account">Main Account</td>
+    <td class="tx-actions">${actions}</td>`;
+   row.dataset.done='1';
+ });
+ syncCategoryFilter([...table.querySelectorAll('tbody tr')]);
+ list.dataset.busy='';
+ filterRows();
+}
 function syncCategoryFilter(rows){const select=$('#txCategoryFilter');if(!select)return;const selected=select.value;const categories=[...new Set(rows.map(row=>row.dataset.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b));select.replaceChildren(new Option('All Categories','all'),...categories.map(name=>new Option(name,name)));select.value=categories.includes(selected)?selected:'all'}
 function filterRows(){const active=$('#page-transactions .tx-tab.active')?.dataset.txTab||'all',q=($('#txSearch')?.value||'').trim().toLowerCase(),cat=$('#txCategoryFilter')?.value||'all',from=$('#txFrom')?.value||'',to=$('#txTo')?.value||'';const rows=$$('#transactionList tbody tr');const matches=rows.filter(r=>(active==='all'||r.dataset.type===active)&&(!q||r.textContent.toLowerCase().includes(q))&&(cat==='all'||r.dataset.cat===cat)&&(!from||r.dataset.date>=from)&&(!to||r.dataset.date<=to));matches.sort((a,b)=>($('#txSort')?.value==='old'?1:-1)*String(a.dataset.date).localeCompare(String(b.dataset.date)));pageIndex=Math.max(0,Math.min(pageIndex,Math.ceil(matches.length/8)-1));rows.forEach(r=>{r.hidden=true;r.dataset.match='0'});matches.forEach((r,i)=>{r.dataset.match='1';r.hidden=i<pageIndex*8||i>=pageIndex*8+8;r.style.order=i});const body=rows[0]?.parentElement;if(body&&matches.some((r,i)=>body.children[i]!==r)){const list=$('#transactionList');list.dataset.busy='1';for(let i=0;i<matches.length;i++){if(body.children[i]!==matches[i])body.insertBefore(matches[i],body.children[i]||null)}queueMicrotask(()=>{list.dataset.busy=''})}if($('#txVisibleCount'))$('#txVisibleCount').textContent='('+matches.length+')';if($('#txPageLabel'))$('#txPageLabel').textContent=matches.length?'Showing '+(pageIndex*8+1)+'–'+Math.min(matches.length,pageIndex*8+8)+' of '+matches.length:'0 transactions';if($('#txPrev'))$('#txPrev').disabled=pageIndex===0;if($('#txNext'))$('#txNext').disabled=(pageIndex+1)*8>=matches.length;}
 function exportCsv(){const rows=$$('#transactionList tbody tr[data-match="1"]').map(r=>[...r.children].slice(1,7).map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\n/g,' ')+'"').join(','));const csv='Date,Description,Category,Type,Amount,Account\n'+rows.join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budgetingwise-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
