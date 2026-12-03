@@ -661,3 +661,28 @@
  #dashboardView .premium-sidebar .sidebar-nav button.nav-btn>img.bw-nav-final{background:transparent!important;filter:grayscale(1) brightness(0) invert(1)!important;opacity:.96!important}
  #dashboardView .premium-sidebar .sidebar-nav button.nav-btn.active>img.bw-nav-final{filter:grayscale(1) brightness(0) invert(1)!important}
 }
+
+/* Transaction layout: readable density, one date control, six visible rows. */
+#dashboardView #page-transactions .tx-date-range{position:relative!important;display:flex!important;align-items:center!important;overflow:hidden!important}
+#dashboardView #page-transactions .tx-date-range input[type=date]{position:absolute!important;inset:0 auto 0 0!important;width:50%!important;height:100%!important;opacity:0!important;z-index:3!important;cursor:pointer!important}
+#dashboardView #page-transactions .tx-date-range input#txTo{left:50%!important}
+#dashboardView #page-transactions .tx-date-range input::-webkit-calendar-picker-indicator{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer!important}
+#dashboardView #page-transactions .tx-date-dash{display:none!important}
+#dashboardView #page-transactions .tx-date-range-label{font-size:13px!important;white-space:nowrap!important}
+#dashboardView #page-transactions #transactionList tr[hidden]{display:none!important}
+#dashboardView #page-transactions #transactionList{max-height:none!important;min-height:0!important;overflow-x:auto!important;overflow-y:visible!important}
+#dashboardView #page-transactions #transactionList table{width:100%!important;table-layout:auto!important}
+#dashboardView #page-transactions #transactionList table thead th{font-size:11px!important;letter-spacing:.045em!important;height:42px!important}
+#dashboardView #page-transactions #transactionList table tbody td{font-size:13px!important;height:54px!important;line-height:1.4!important}
+#dashboardView #page-transactions #transactionList .tx-desc strong,#dashboardView #page-transactions #transactionList .tx-account{font-size:13px!important}
+#dashboardView #page-transactions #transactionList .tx-desc small{display:none!important}
+#dashboardView #page-transactions #transactionList .tx-type{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:4px 12px!important;font-size:11px!important;border-radius:999px!important;font-weight:700!important}
+#dashboardView #page-transactions #transactionList .tx-type.income{background:#075b42!important;color:#a9f8d8!important}
+#dashboardView #page-transactions #transactionList .tx-type.expense{background:#842d4d!important;color:#ffd6e3!important}
+#dashboardView #page-transactions #transactionList .tx-type.transfer{background:#50318b!important;color:#e9dcff!important}
+#dashboardView #page-transactions #transactionList .tx-amount.income{color:#49e4ae!important}
+#dashboardView #page-transactions #transactionList .tx-amount.expense,#dashboardView #page-transactions #transactionList .tx-amount.transfer{color:#ff89a4!important}
+#dashboardView #page-transactions #transactionList td.tx-actions{display:table-cell!important;text-align:center!important;vertical-align:middle!important}
+#dashboardView #page-transactions #transactionList .tx-actions button{display:inline-flex!important;width:32px!important;height:32px!important;margin:0 3px!important;background:#20243c!important;border:1px solid #353a55!important;color:#f1edff!important;font-size:16px!important}
+#dashboardView #page-transactions #transactionList .tx-actions .bw-record-delete{color:#ff8ba5!important}
+@media(min-width:801px){#dashboardView #page-transactions .transaction-toolbar{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr)!important;margin-bottom:16px!important}#dashboardView #page-transactions .section-heading{margin-bottom:18px!important}#dashboardView #page-transactions .tx-summary{gap:14px!important;margin-bottom:20px!important}#dashboardView #page-transactions .tx-stat{min-height:108px!important;padding:14px!important}#dashboardView #page-transactions .tx-title{min-height:52px!important}#dashboardView #page-transactions .tx-pagination{min-height:50px!important}#dashboardView #page-transactions .tx-stat strong{font-size:clamp(16px,1.6vw,24px)!important}}
