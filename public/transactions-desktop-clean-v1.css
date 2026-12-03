@@ -649,3 +649,15 @@
  #dashboardView #page-transactions .tx-date-range #txFrom{left:0!important}
  #dashboardView #page-transactions .tx-date-range #txTo{right:0!important}
 }
+
+@media(min-width:801px){
+ #dashboardView #page-transactions .tx-head-actions button svg{display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+ #dashboardView #page-transactions .tx-tab span{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-right:5px!important;font-size:20px!important;font-weight:800!important;line-height:1!important}
+ #dashboardView #page-transactions .tx-tab .tx-tab-income{color:#39e8b6!important}
+ #dashboardView #page-transactions .tx-tab .tx-tab-expense{color:#ff688b!important}
+ #dashboardView #page-transactions .tx-tab .tx-tab-transfer{color:#e2dcff!important}
+ #dashboardView #page-transactions .tx-sort-label{display:flex!important;align-items:center!important;gap:7px!important;color:#f2efff!important;font-size:12px!important;font-weight:650!important}
+ #dashboardView #page-transactions .tx-title #txSort{padding:0 12px!important;font-size:12px!important;font-weight:750!important}
+ #dashboardView .premium-sidebar .sidebar-nav button.nav-btn>img.bw-nav-final{background:transparent!important;filter:grayscale(1) brightness(0) invert(1)!important;opacity:.96!important}
+ #dashboardView .premium-sidebar .sidebar-nav button.nav-btn.active>img.bw-nav-final{filter:grayscale(1) brightness(0) invert(1)!important}
+}
