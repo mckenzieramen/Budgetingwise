@@ -40,7 +40,11 @@ function decorateTable(){
    const cat=c[2].textContent.trim();
    const desc=c[3].textContent.trim();
    const amount=c[4].textContent.trim();
-   const actions=c[5].innerHTML;
+   const actionCell=c[5];
+   const hasRecordActions=!!actionCell.querySelector('button[data-record-id]');
+   const isTrialRow=/trial\\s*data/i.test(actionCell.textContent);
+   const accountLabel=isTrialRow?'Trial Account':'Main Account';
+   const actions=hasRecordActions?actionCell.innerHTML:'<span class="tx-no-actions" aria-label="No row actions">—</span>';
    const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||'';
    row.dataset.type=type==='transfer'?'savings':type;
    row.dataset.date=dateRaw;
@@ -50,7 +54,7 @@ function decorateTable(){
     <td class="tx-category-cell"><span class="tx-cat"><i class="bw-tx-category-icon">${categoryIcon}</i><span>${esc(cat)}</span></span></td>
     <td class="tx-description-cell"><div class="tx-desc"><strong>${esc(desc)}</strong><small>${type==='transfer'?'Transfer to savings':'Transaction activity'}</small></div></td>
     <td class="tx-amount ${type}">${type==='income'?'+':'−'}${esc(amount.replace(/^[-+−]/,''))}</td>
-    <td class="tx-account">Main Account</td>
+    <td class="tx-account">${accountLabel}</td>
     <td class="tx-actions">${actions}</td>`;
    row.dataset.done='1';
  });
