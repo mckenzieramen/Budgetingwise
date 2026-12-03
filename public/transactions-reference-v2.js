@@ -36,7 +36,7 @@ function decorateTable(){
  table.classList.add('tx-reference-table');
  table.setAttribute('aria-label','Recent transactions');
  const head=table.querySelector('thead tr');
- if(head){
+ if(head&&!head.dataset.done){
    head.innerHTML='<th scope="col" class="tx-date-head">Date <span aria-hidden="true">↕</span></th><th scope="col">Type</th><th scope="col">Category</th><th scope="col">Description</th><th scope="col" class="tx-amount-head">Amount</th><th scope="col">Account</th><th scope="col" class="tx-actions-head">Actions</th>';
    head.dataset.done='1';
  }
@@ -75,7 +75,7 @@ function decorateTable(){
  list.dataset.busy='';
  filterRows();
 }
-function syncCategoryFilter(rows){const select=$('#txCategoryFilter');if(!select)return;const selected=select.value;const categories=[...new Set(rows.map(row=>row.dataset.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b));select.replaceChildren(new Option('All Categories','all'),...categories.map(name=>new Option(name,name)));select.value=categories.includes(selected)?selected:'all'}
+function syncCategoryFilter(rows){const select=$('#txCategoryFilter');if(!select)return;const selected=select.value;const categories=[...new Set(rows.map(row=>row.dataset.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b));if(JSON.stringify([...select.options].map(o=>o.value))!==JSON.stringify(['all',...categories]))select.replaceChildren(new Option('All Categories','all'),...categories.map(name=>new Option(name,name)));select.value=categories.includes(selected)?selected:'all'}
 const PAGE_SIZE=6;
 function money(value){return new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value)||0)}
 function amountValue(value){return Number(String(value||'').replace(/[^0-9.-]/g,''))||0}
@@ -133,13 +133,14 @@ function updateDateRangeLabel(){
 function filterRows(){
  updateDateRangeLabel();
  const active=$('#page-transactions .tx-tab.active')?.dataset.txTab||'all',q=($('#txSearch')?.value||'').trim().toLowerCase(),cat=$('#txCategoryFilter')?.value||'all',from=$('#txFrom')?.value||'',to=$('#txTo')?.value||'';
- const rows=$$('#transactionList tbody tr');
+ const rows=$('#transactionList tbody tr[data-done="1"]');
  const matches=rows.filter(r=>(active==='all'||r.dataset.type===active)&&(!q||r.textContent.toLowerCase().includes(q))&&(cat==='all'||r.dataset.cat===cat)&&(!from||r.dataset.date>=from)&&(!to||r.dataset.date<=to));
  matches.sort((a,b)=>($('#txSort')?.value==='old'?1:-1)*String(a.dataset.date).localeCompare(String(b.dataset.date)));
  const pageCount=Math.ceil(matches.length/PAGE_SIZE);
  pageIndex=Math.max(0,Math.min(pageIndex,Math.max(0,pageCount-1)));
- rows.forEach(r=>{r.hidden=true;r.dataset.match='0'});
- matches.forEach((r,i)=>{r.dataset.match='1';r.hidden=i<pageIndex*PAGE_SIZE||i>=pageIndex*PAGE_SIZE+PAGE_SIZE;r.style.order=i});
+ const visible=new Set(matches.slice(pageIndex*PAGE_SIZE,(pageIndex+1)*PAGE_SIZE));
+ const matched=new Set(matches);
+ rows.forEach(r=>{r.hidden=!visible.has(r);r.dataset.match=matched.has(r)?'1':'0'});
  const body=rows[0]?.parentElement;
  if(body&&matches.some((r,i)=>body.children[i]!==r)){
   const list=$('#transactionList');list.dataset.busy='1';
