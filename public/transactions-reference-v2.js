@@ -152,6 +152,7 @@ function filterRows(){
  if($('#txPrev'))$('#txPrev').disabled=pageIndex===0;
  if($('#txNext'))$('#txNext').disabled=pageCount===0||pageIndex>=pageCount-1;
  renderPageButtons(pageCount);
+ $('#page-transactions')?.classList.add('bw-tx-ready');
 }
 function exportCsv(){const rows=$$('#transactionList tbody tr[data-match="1"]').map(r=>[...r.children].slice(0,6).map(c=>'"'+c.innerText.replace(/"/g,'""').replace(/\n/g,' ')+'"').join(','));const csv='Date,Type,Category,Description,Amount,Account\n'+rows.join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budgetingwise-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
 function enhanceModal(){const m=$('#modal .bw-premium-transaction-modal'),f=$('#transactionForm');if(!m||!f||m.dataset.refV2)return;m.dataset.refV2='1';const title=$('#modalTitle');if(title)title.textContent='Add Transaction';const type=$('#txType');if(type){const lab=type.closest('label');lab?.classList.add('tx-type-field');lab?.insertAdjacentHTML('afterend',`<div class="tx-type-switch"><button type="button" data-v="income">↑ Income</button><button type="button" data-v="expense">↓ Expense</button><button type="button" data-v="savings">⇄ Transfer</button></div>`);lab.style.display='none';const syncType=()=>$$('.tx-type-switch button').forEach(button=>{const active=button.dataset.v===type.value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});type.addEventListener('change',syncType);syncType();m.addEventListener('click',e=>{const b=e.target.closest('.tx-type-switch button');if(!b)return;type.value=b.dataset.v;type.dispatchEvent(new Event('change',{bubbles:true}));})}}
@@ -163,6 +164,6 @@ function boot(){
  if(to&&!to.value)to.value=localISO(today);
  upgrade();
  window.addEventListener('budgetingwise:financial-data-rendered',()=>{try{decorateTable()}catch(error){console.error('Transaction refresh failed',error)}});
- document.getElementById('dashboardView')?.addEventListener('budgetingwise:page-change',e=>{if(e.detail?.page==='transactions'){upgrade();setTimeout(()=>{try{decorateTable()}catch(error){console.error(error);$('#transactionList tbody tr').forEach(r=>r.hidden=false)}},20)}});
+ document.getElementById('dashboardView')?.addEventListener('budgetingwise:page-change',e=>{if(e.detail?.page==='transactions'){upgrade();queueMicrotask(()=>{try{decorateTable()}catch(error){console.error(error);$('#transactionList tbody tr').forEach(r=>r.hidden=false)}})}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();})();
