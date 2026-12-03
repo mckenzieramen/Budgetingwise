@@ -717,3 +717,14 @@
 #dashboardView #page-transactions #transactionList .bw-tx-category-icon{width:36px!important;height:36px!important;min-width:36px!important}
 #dashboardView #page-transactions .tx-pagination{background:#171a30!important;border-radius:0 0 14px 14px!important}
 }
+
+/* Transaction surface: consistent dark contrast and stable controls. */
+#dashboardView #page-transactions .tx-tabs{background:transparent!important}
+#dashboardView #page-transactions #transactionList table tbody tr:not([hidden]),#dashboardView #page-transactions #transactionList table tbody tr td{background:#171b2e!important;color:#e6e9f5!important}
+#dashboardView #page-transactions #transactionList table tbody tr[hidden]{display:none!important}
+#dashboardView #page-transactions #transactionList .tx-amount.income{color:#4eddb2!important}
+#dashboardView #page-transactions #transactionList .tx-amount.expense{color:#f58ca5!important}
+#dashboardView #page-transactions .tx-search:before,#dashboardView #page-transactions .tx-search:after{content:none!important;display:none!important}
+#dashboardView #page-transactions #txDateRangeLabel{display:none!important}
+#dashboardView #page-transactions .tx-date-range input{position:static!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#dashboardView #page-transactions #transactionList{min-height:354px}
