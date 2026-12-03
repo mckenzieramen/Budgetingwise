@@ -108,46 +108,14 @@ let animationFrame;
 let wasVisible = false;
 
 function syncDashboardTotals() {
-  const visible = dashboard && dashboardView &&
-    !dashboard.classList.contains('hidden') && !dashboardView.classList.contains('hidden');
-  if (!visible) {
-    cancelAnimationFrame(animationFrame);
-    wasVisible = false;
-    animatedTotals = undefined;
-    return;
-  }
-  if (!latestTotals) return;
-  if (wasVisible && dashboardTotalsMatch(animatedTotals, latestTotals)) return;
-
-  wasVisible = true;
-  const targets = latestTotals;
-  animatedTotals = targets;
   cancelAnimationFrame(animationFrame);
-
-  const fields = Object.entries(dashboardTotals).map(([id, key]) => [$(id), targets[key]])
-    .filter(([node]) => node);
-  const paint = progress => {
-    for (const [node, value] of fields) {
-      const amount = Math.round(value * progress * 100) / 100;
-      node.textContent = money(amount || 0);
-    }
-  };
-  if (reducedMotion.matches || fields.every(([, value]) => value === 0)) {
-    paint(1);
-    return;
+  if (!latestTotals) return;
+  for (const [id,key] of Object.entries(dashboardTotals)) {
+    const node=$(id), value=money(latestTotals[key]||0);
+    if(node && node.textContent!==value) node.textContent=value;
   }
-
-  paint(0);
-  let start;
-  function tick(now) {
-    start ??= now;
-    const progress = Math.min((now - start) / 950, 1);
-    paint(1 - (1 - progress) ** 3);
-    if (progress < 1) animationFrame = requestAnimationFrame(tick);
-  }
-  animationFrame = requestAnimationFrame(tick);
 }
-
+ 
 function dashboardTotalsMatch(previous, next) {
   return previous && Object.values(dashboardTotals).every(key => previous[key] === next[key]);
 }
