@@ -2,6 +2,18 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=value=>String(value).replace(/[&<>]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[char]));
 function icon(path){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`}
+function formatDisplayDate(value){
+ const raw=String(value||'').trim();
+ const match=raw.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+ if(match){
+  const [,year,month,day]=match;
+  const names=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+  return names[Number(month)-1]+' '+day+', '+year;
+ }
+ const parsed=new Date(raw);
+ if(Number.isNaN(parsed.getTime()))return raw;
+ return new Intl.DateTimeFormat('en-US',{month:'short',day:'2-digit',year:'numeric'}).format(parsed).replace(/^(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec) /,'$1. ');
+}
 const I={grid:'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z',income:'M12 21V5m0 0-5 5m5-5 5 5',expense:'M12 3v16m0 0-5-5m5 5 5-5',net:'M5 7h14M7 4 4 7l3 3m10 4H5m12-3 3 3-3 3',calendar:'M5 4v3m14-3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v13H4V7a1 1 0 0 1 1-1Z',search:'m21 21-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',download:'M12 3v12m0 0-4-4m4 4 4-4M5 19h14',plus:'M12 5v14M5 12h14'};
 function upgrade(){const p=$('#page-transactions');if(!p||p.dataset.refV2)return;p.dataset.refV2='1';
  bind();enhanceModal();sync()}
@@ -22,7 +34,7 @@ function decorateTable(){
    if(row.dataset.done)return;
    const c=[...row.children];
    if(c.length<6)return;
-   const date=c[0].textContent.trim();
+   const dateRaw=c[0].textContent.trim();\n   const date=formatDisplayDate(dateRaw);
    const typeRaw=c[1].textContent.trim().toLowerCase();
    const type=typeRaw==='savings'?'transfer':typeRaw;
    const cat=c[2].textContent.trim();
@@ -31,7 +43,7 @@ function decorateTable(){
    const actions=c[5].innerHTML;
    const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||'';
    row.dataset.type=type==='transfer'?'savings':type;
-   row.dataset.date=date;
+   row.dataset.date=dateRaw;
    row.dataset.cat=cat;
    row.innerHTML=`<td class="tx-date">${esc(date)}</td>
     <td class="tx-type-cell"><span class="tx-type ${type}">${type==='transfer'?'Transfer':type==='income'?'Income':'Expense'}</span></td>
