@@ -595,7 +595,7 @@
  #dashboardView #page-transactions .tx-title{min-height:63px!important;padding:13px 16px!important;border-bottom:1px solid #272d49!important}
  #dashboardView #page-transactions .tx-title h3{font-size:19px!important;font-weight:850!important;color:#f8f7ff!important;letter-spacing:-.4px!important}
  #dashboardView #page-transactions .tx-title #txSort{height:37px!important;min-height:37px!important;border:0!important;border-radius:10px!important;background:#1b1e3b!important;color:#f3f0ff!important;font-size:12px!important}
- #dashboardView #page-transactions #transactionList{max-height:calc(100dvh - 590px)!important;min-height:285px!important;overflow:auto!important}
+ #dashboardView #page-transactions #transactionList{max-height:calc(100dvh - 535px)!important;min-height:285px!important;overflow:auto!important}
  #dashboardView #page-transactions #transactionList table.tx-reference-table{min-width:980px!important}
  #dashboardView #page-transactions #transactionList table.tx-reference-table thead th{height:45px!important;padding:0 16px!important;background:#1b2039!important;color:#f0effa!important;font-size:12px!important}
  #dashboardView #page-transactions #transactionList table.tx-reference-table tbody td{height:53px!important;padding:8px 16px!important;font-size:13px!important}
