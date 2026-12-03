@@ -28,7 +28,7 @@ let pageIndex=0;function bind(){
  $('#txCategoryFilter')?.addEventListener('change',()=>{pageIndex=0;filterRows()});
  $('#txExport')?.addEventListener('click',exportCsv);
 }
-function sync(){decorateTable();}
+function sync(){decorateTable();const list=$('#transactionList');if(!list)return;const observer=new MutationObserver(()=>{if(list.querySelector('tbody tr:not([data-done])')||list.querySelector('thead tr:not([data-done])'))window.bwRefreshTransactionTable();});observer.observe(list,{childList:true,subtree:true});}
 window.bwRefreshTransactionTable=()=>{upgrade();decorateTable();document.getElementById('page-transactions')?.classList.add('bw-data-loaded');};
 function decorateTable(){
  const list=$('#transactionList'),table=list?.querySelector('table');
@@ -165,6 +165,7 @@ function boot(){
  if(from&&!from.value)from.value=localISO(firstOfPreviousMonth);
  if(to&&!to.value)to.value=localISO(today);
  upgrade();
+ if($('#transactionList table'))window.bwRefreshTransactionTable();
 
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();})();
