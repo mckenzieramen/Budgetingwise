@@ -414,3 +414,100 @@
  #dashboardView #page-transactions #transactionList table.tx-reference-table thead th{height:42px!important;padding:0 12px!important}
  #dashboardView #page-transactions #transactionList table.tx-reference-table tbody td{height:54px!important;padding:8px 12px!important}
 }
+
+
+/* Reference finish: consistent Manrope typography, calmer spacing, and compact premium modal */
+#dashboardView #page-transactions,
+#modal .bw-premium-transaction-modal{
+ font-family:Manrope,Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ font-kerning:normal!important;
+ font-feature-settings:"ss01" on!important;
+}
+#dashboardView #page-transactions .tx-reference-table thead th{
+ font-family:Manrope,Inter,system-ui,sans-serif!important;
+ font-size:10px!important;font-weight:800!important;letter-spacing:.055em!important;
+}
+#dashboardView #page-transactions .tx-reference-table tbody td{
+ font-family:Manrope,Inter,system-ui,sans-serif!important;
+ font-size:11px!important;letter-spacing:-.01em!important;
+}
+#dashboardView #page-transactions .tx-reference-table tbody tr{height:58px!important}
+#dashboardView #page-transactions .tx-reference-table .tx-date{
+ font-size:11px!important;font-weight:650!important;letter-spacing:.005em!important;
+ font-variant-numeric:tabular-nums!important;
+}
+#dashboardView #page-transactions .tx-reference-table .tx-desc strong{font-size:11px!important;font-weight:750!important}
+#dashboardView #page-transactions .tx-reference-table .tx-desc small{font-size:9px!important}
+#dashboardView #page-transactions .tx-reference-table .tx-cat{font-size:11px!important;font-weight:650!important}
+#dashboardView #page-transactions .tx-reference-table .tx-amount{font-size:11px!important}
+#dashboardView #page-transactions .tx-reference-table thead th,
+#dashboardView #page-transactions .tx-reference-table tbody td{padding-left:18px!important;padding-right:18px!important}
+#modal .bw-premium-transaction-modal{
+ width:min(560px,calc(100vw - 28px))!important;
+ max-height:min(92dvh,760px)!important;
+ padding:22px 22px 18px!important;border-radius:17px!important;
+}
+#modal .bw-premium-transaction-modal h3{
+ font-size:20px!important;line-height:1.2!important;letter-spacing:-.45px!important;
+ gap:11px!important;margin:0 42px 17px 0!important;
+}
+#modal .bw-premium-transaction-modal h3:before{
+ flex-basis:42px!important;width:42px!important;height:42px!important;
+ border-radius:12px!important;font-size:23px!important;
+}
+#modal .bw-premium-transaction-modal .tx-type-switch{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:9px!important;margin:0 0 17px!important;
+}
+#modal .bw-premium-transaction-modal .tx-type-switch button{
+ min-width:0!important;height:39px!important;padding:0 8px!important;
+ font-family:Manrope,Inter,system-ui,sans-serif!important;font-size:10px!important;
+ font-weight:750!important;letter-spacing:0!important;
+}
+#modal .bw-premium-transaction-modal .bw-category-heading{margin:0 0 9px!important}
+#modal .bw-premium-transaction-modal .bw-category-heading strong{
+ font-size:11px!important;font-weight:800!important;letter-spacing:.015em!important;
+}
+#modal .bw-premium-transaction-modal .bw-category-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;margin:0 0 15px!important;
+}
+#modal .bw-premium-transaction-modal .bw-category-card{
+ min-height:65px!important;height:65px!important;padding:8px 5px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:5px!important;border-radius:10px!important;
+}
+#modal .bw-premium-transaction-modal .bw-category-card img,
+#modal .bw-premium-transaction-modal .bw-category-card svg{
+ width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;
+}
+#modal .bw-premium-transaction-modal .bw-category-card strong,
+#modal .bw-premium-transaction-modal .bw-category-card span{
+ font-family:Manrope,Inter,system-ui,sans-serif!important;
+ font-size:9px!important;font-weight:750!important;line-height:1.2!important;
+}
+#modal .bw-premium-transaction-modal #transactionForm label{
+ font-family:Manrope,Inter,system-ui,sans-serif!important;
+ font-size:10px!important;font-weight:750!important;letter-spacing:.005em!important;
+}
+#modal .bw-premium-transaction-modal #transactionForm input,
+#modal .bw-premium-transaction-modal #transactionForm select{
+ min-height:42px!important;height:42px!important;padding:0 12px!important;
+ border-radius:9px!important;font-family:Manrope,Inter,system-ui,sans-serif!important;
+ font-size:11px!important;font-weight:550!important;
+}
+#modal .bw-premium-transaction-modal #transactionForm .form-row,
+#modal .bw-premium-transaction-modal #transactionForm .form-grid{
+ gap:12px!important;
+}
+#modal .bw-premium-transaction-modal #transactionForm button{
+ min-height:39px!important;border-radius:9px!important;
+ font-family:Manrope,Inter,system-ui,sans-serif!important;font-size:10px!important;font-weight:800!important;
+}
+@media(max-width:700px){
+ #modal .bw-premium-transaction-modal{width:calc(100vw - 20px)!important;padding:18px 16px 15px!important}
+ #modal .bw-premium-transaction-modal .bw-category-grid{gap:7px!important}
+ #modal .bw-premium-transaction-modal .bw-category-card{height:61px!important;min-height:61px!important}
+ #dashboardView #page-transactions .tx-reference-table thead th,
+ #dashboardView #page-transactions .tx-reference-table tbody td{padding-left:12px!important;padding-right:12px!important}
+}
