@@ -56,10 +56,9 @@ function decorateTable(){
    const isTrialRow=/trial\\s*data/i.test(actionCell.textContent);
    const accountLabel=row.dataset.account||(isTrialRow?'Trial Account':'Main Account');
    const actions=hasRecordActions?actionCell.innerHTML:'<span class="tx-no-actions" aria-label="No row actions">—</span>';
-   const categoryIcon=window.bwCategoryIcon?.(cat,row.dataset.categoryIcon)||c[2].querySelector('.bw-tx-category-glyph')?.innerHTML||'';
+   const categoryIcon=window.bwReferenceCategoryIcon?.(cat,row.dataset.categoryIcon)||c[2].querySelector('.bw-tx-category-glyph')?.innerHTML||'';
    row.dataset.type=type==='transfer'?'savings':type;
    row.dataset.date=dateRaw;
-   row.dataset.amount=amount;
    row.dataset.amount=amount;
    row.dataset.cat=cat;
    row.innerHTML=`<td class="tx-date">${esc(date)}</td>
@@ -69,6 +68,7 @@ function decorateTable(){
     <td class="tx-amount ${type}">${type==='income'?'+':'−'}${esc(amount.replace(/^[-+−]/,''))}</td>
     <td class="tx-account">${accountLabel}</td>
     <td class="tx-actions">${actions}</td>`;
+   row.querySelectorAll('.bw-record-edit,.bw-record-delete').forEach(button=>{const del=button.classList.contains('bw-record-delete');button.innerHTML=icon(del?'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7':'m14 5 5 5M4 20l4-1 12-12-4-4L4 15z');button.setAttribute('title',del?'Delete transaction':'Edit transaction');});
    row.dataset.done='1';
  });
  syncCategoryFilter([...table.querySelectorAll('tbody tr')]);
