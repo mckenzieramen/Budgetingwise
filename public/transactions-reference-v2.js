@@ -28,7 +28,8 @@ let pageIndex=0;function bind(){
  $('#txCategoryFilter')?.addEventListener('change',()=>{pageIndex=0;filterRows()});
  $('#txExport')?.addEventListener('click',exportCsv);
 }
-function sync(){const list=$('#transactionList');if(!list)return;decorateTable();const mo=new MutationObserver(()=>{mo.disconnect();try{list.dataset.busy='';decorateTable()}catch(error){console.error('Transaction decoration failed',error);list.dataset.busy='';list.querySelectorAll('tbody tr').forEach(r=>r.hidden=false)}finally{mo.observe(list,{childList:true,subtree:true})}});mo.observe(list,{childList:true,subtree:true});}
+function sync(){decorateTable();}
+window.bwRefreshTransactionTable=()=>{upgrade();decorateTable();};
 function decorateTable(){
  const list=$('#transactionList'),table=list?.querySelector('table');
  if(!table){syncCategoryFilter([]);filterRows();return}
@@ -56,7 +57,7 @@ function decorateTable(){
    const isTrialRow=/trial\\s*data/i.test(actionCell.textContent);
    const accountLabel=row.dataset.account||(isTrialRow?'Trial Account':'Main Account');
    const actions=hasRecordActions?actionCell.innerHTML:'<span class="tx-no-actions" aria-label="No row actions">—</span>';
-   const categoryIcon=window.bwReferenceCategoryIcon?.(cat,row.dataset.categoryIcon)||c[2].querySelector('.bw-tx-category-glyph')?.innerHTML||'';
+   let categoryIcon=c[2].querySelector('.bw-tx-category-glyph')?.innerHTML||'';try{categoryIcon=window.bwReferenceCategoryIcon?.(cat,row.dataset.categoryIcon)||categoryIcon}catch{}
    row.dataset.type=type==='transfer'?'savings':type;
    row.dataset.date=dateRaw;
    row.dataset.amount=amount;
